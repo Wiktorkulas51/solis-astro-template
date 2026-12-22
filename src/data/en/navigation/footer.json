@@ -1,0 +1,61 @@
+{
+  "about": "Solis Energia designs and installs solar panels, heat pumps and home batteries for houses near Lublin. We show the numbers before you decide.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        { "label": "Solar panels", "href": "/services/photovoltaics/" },
+        { "label": "Heat pumps", "href": "/services/heat-pumps/" },
+        { "label": "Home batteries", "href": "/services/energy-storage/" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About", "href": "/about/" },
+        { "label": "Work", "href": "/work/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Stay in touch",
+    "description": "Subsidy changes and seasonal tips, a few times a year. No spam.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Free for homeowners",
+    "title": "See what your roof can give.",
+    "description": "A free audit with a visit, a production estimate and a written quote with subsidy steps.",
+    "ctaLabel": "Book a free audit",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/day/gold.webp",
+    "imageAlt": "House in Lublin with solar panels at golden hour"
+  }
+}

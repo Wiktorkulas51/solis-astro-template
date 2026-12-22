@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Work",
+    "description": "Recent projects from Solis Energia near Lublin: solar panels, heat pumps and home batteries, with approximate figures."
+  },
+  "label": "Work",
+  "heroImage": {
+    "src": "/images/demo/project-swidnik.webp",
+    "alt": "Family house in Świdnik with solar panels on the roof"
+  },
+  "tagline": "Work",
+  "title": "Projects near Lublin, with the numbers we promised.",
+  "lead": "Four projects from the Lublin area. Each one shows the system, the yearly saving and the year of installation.",
+  "sections": [
+    {
+      "heading": "Family house in Świdnik",
+      "body": "A 6.4 kWp system on a south-east roof. Yearly saving of about 4,200 PLN on the bill, installed in 2025."
+    },
+    {
+      "heading": "Panels and battery in Lubartów",
+      "body": "An 8.1 kWp system with a 10 kWh battery. The battery lifts the share of own use in the evening, yearly saving about 5,600 PLN."
+    },
+    {
+      "heading": "Heat pump in Puławy",
+      "body": "A 9 kW heat pump with a 5.2 kWp system on the roof. Yearly saving of about 3,900 PLN, installed in 2026."
+    },
+    {
+      "heading": "Heat pump in Nałęczów",
+      "body": "A 10 kW heat pump in an older house with new radiators in two rooms. Yearly saving of about 3,100 PLN, installed in 2025."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  }
+}

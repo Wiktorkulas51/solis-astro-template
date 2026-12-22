@@ -1,0 +1,13 @@
+{
+  "title": "Lokalny zespół, który odbiera telefon.",
+  "description": "Działamy z Lublina i montujemy w okolicznych miejscowościach. Ten sam inżynier, który przyjeżdża na audyt, wykonuje montaż, a po odbiorze ten sam doradca odbiera telefon.",
+  "image": {
+    "alt": "Zespół montażowy Solis Energia przed swoim busem",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Zespół przed busem."
+  },
+  "stats": [
+    { "value": "12 lat", "label": "na rynku" },
+    { "value": "1 400+", "label": "montaży w regionie lubelskim" },
+    { "value": "3 dni", "label": "do pisemnej wyceny po audycie" }
+  ]
+}

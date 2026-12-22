@@ -1,0 +1,40 @@
+{
+  "title": "Three ways to cut what you pay for energy.",
+  "description": "Panels, a heat pump or a battery, or all three. Every service starts with a free audit and a fixed quote.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Solar panels",
+      "description": "Power from your roof for the house, sized to your yearly use.",
+      "href": "/services/photovoltaics/",
+      "image": {
+        "src": "/images/demo/solution-photovoltaics.webp",
+        "alt": "Solar panels on a roof in Lublin",
+        "placeholder": "Photo slot, 4:3. Panels on a roof."
+      }
+    },
+    {
+      "title": "Heat pumps",
+      "description": "Heating and hot water without a boiler, with the subsidy steps shown.",
+      "href": "/services/heat-pumps/",
+      "image": {
+        "src": "/images/demo/solution-heat-pump.webp",
+        "alt": "Heat pump next to a family house",
+        "placeholder": "Photo slot, 4:3. Heat pump next to the house."
+      }
+    },
+    {
+      "title": "Home batteries",
+      "description": "Store the daytime surplus and use it in the evening.",
+      "href": "/services/energy-storage/",
+      "image": {
+        "src": "/images/demo/solution-energy-storage.webp",
+        "alt": "Home battery in a garage",
+        "placeholder": "Photo slot, 4:3. Battery in a garage."
+      }
+    }
+  ]
+}

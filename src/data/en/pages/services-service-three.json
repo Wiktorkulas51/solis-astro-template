@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Home batteries in Lublin",
+    "description": "Home batteries for houses near Lublin: sizing, installation time, subsidy amounts and payback in approximate figures."
+  },
+  "label": "Home batteries",
+  "heroImage": {
+    "src": "/images/demo/solution-energy-storage.webp",
+    "alt": "Home battery mounted on a garage wall near Lublin",
+    "note": "Battery, 10 kWh"
+  },
+  "tagline": "Services, home batteries",
+  "title": "A battery that uses your daytime surplus in the evening.",
+  "lead": "A battery makes sense when your panels produce more than you use at midday and your house needs power after sunset. We check both before we propose one.",
+  "sections": [
+    {
+      "heading": "When a battery pays off",
+      "body": "A battery helps most when you use a lot of power in the evening and your panels already cover your daytime use. For a house that is away all day, the numbers are different, and we say so."
+    },
+    {
+      "heading": "Installation",
+      "body": "The battery is mounted in a garage, a utility room or on a wall indoors. It connects to the existing inverter, and the installation takes one day in most houses."
+    },
+    {
+      "heading": "Control and warranty",
+      "body": "The app shows when the battery charges and discharges. The exact battery warranty terms come with the quote."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Cost, time, subsidy and payback",
+    "headers": {
+      "size": "Battery size",
+      "cost": "Approximate cost",
+      "duration": "Installation",
+      "subsidy": "Subsidy",
+      "payback": "Payback with panels"
+    },
+    "rows": [
+      { "size": "5 kWh", "cost": "about 18,000 PLN", "duration": "1 day", "subsidy": "about 3,000 PLN", "payback": "about 9 years" },
+      { "size": "10 kWh", "cost": "about 28,000 PLN", "duration": "1 day", "subsidy": "about 3,000 PLN", "payback": "about 10 years" },
+      { "size": "15 kWh", "cost": "about 37,000 PLN", "duration": "1 to 2 days", "subsidy": "about 3,000 PLN", "payback": "about 11 years" }
+    ],
+    "included": {
+      "title": "What is included",
+      "items": [
+        "Battery, mounting and cabling",
+        "Connection to the existing inverter",
+        "Monitoring in the app",
+        "Commissioning and the grid operator paperwork"
+      ]
+    },
+    "faq": {
+      "title": "Questions about home batteries",
+      "items": [
+        {
+          "question": "How long does a home battery last?",
+          "answer": "Lithium batteries are sized for a number of cycles over about 15 years. We show the exact warranty terms of the chosen model in the quote."
+        },
+        {
+          "question": "Can I add a battery to panels I already have?",
+          "answer": "Often yes, if the inverter supports it. We check the inverter model during the audit and tell you if an upgrade is needed."
+        },
+        {
+          "question": "Is a battery safe in a garage?",
+          "answer": "We install in a dry, frost-free place with a clear space around the unit and fire protection that matches the model. The placement is part of the design."
+        }
+      ]
+    },
+    "note": "Costs, subsidy amounts and payback times are approximate."
+  }
+}

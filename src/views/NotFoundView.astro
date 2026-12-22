@@ -1,0 +1,21 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/solis/PageHeader.astro';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+---
+
+<Layout title="404" description={t('solis.notFoundLead')} noindex>
+  <PageHeader
+    title={t('solis.notFoundTitle')}
+    label="404"
+    lead={t('solis.notFoundLead')}
+    scene="night"
+    cta={{ label: t('solis.notFoundHome'), href: routePath('home', locale) }}
+    plainCta
+  />
+</Layout>

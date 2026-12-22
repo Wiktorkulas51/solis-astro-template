@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Free energy audit",
+    "description": "Book a free energy audit with Solis Energia in Lublin. Send your average bill and how you heat the house. We reply within one working day."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Solis Energia advisor next to a house in Lublin"
+  },
+  "contactCard": {
+    "title": "Talk to an advisor",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Book your free energy audit.",
+  "lead": "Send your average bill and the way you heat the house. An advisor replies within one working day and agrees on a visit.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "Your average monthly electricity bill, how you heat the house, the roof direction and the town. A photo of the roof helps, but it is not required."
+    },
+    {
+      "heading": "What happens next",
+      "body": "An advisor calls within one working day, agrees on a visit and gives you a written quote within three days after the audit."
+    }
+  ]
+}

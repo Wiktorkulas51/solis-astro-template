@@ -1,0 +1,90 @@
+---
+// Questions at night: the advisor's photo fills the left edge, the questions are native <details>, so they work
+// without scripts and from the keyboard.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import SolisIcon from './SolisIcon.astro';
+
+interface Props {
+  items?: { question: string; answer: string }[];
+  title?: string;
+  description?: string;
+  showAdvisor?: boolean;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { faq, company, aboutPage } = getContent(locale);
+const { items = faq.items, title = faq.title, description = faq.description, showAdvisor = true } = Astro.props;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<section
+  class:list={['sl-dark grid bg-brand-dark text-brand-light', showAdvisor ? 'lg:grid-cols-[38vw_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]']}
+  aria-labelledby="sl-faq-title"
+>
+  {showAdvisor && (
+    <figure class="relative m-0 h-[110vw] max-h-[40rem] lg:h-auto lg:max-h-none">
+      <img class="absolute inset-0 h-full w-full object-cover object-[50%_20%]" src={aboutPage.heroImage?.src} alt={aboutPage.heroImage?.alt} width="1122" height="1402" loading="lazy" decoding="async" />
+      <a class="absolute bottom-0 left-0 bg-brand-primary px-6 py-5 text-brand-dark no-underline transition-colors duration-300 hover:bg-brand-light focus-visible:-outline-offset-4 focus-visible:outline-brand-dark lg:px-8" href={phoneHref}>
+        <span class="block text-base">{t('solis.askAdvisor')}</span>
+        <span class="block font-heading text-3xl leading-tight font-bold tracking-tight whitespace-nowrap">{company.phone}</span>
+      </a>
+    </figure>
+  )}
+  {!showAdvisor && (
+    <div class="sl-gutter pt-16 lg:pt-24 lg:pr-0 lg:pb-24">
+      <h2 id="sl-faq-title" class="sl-title">{title}</h2>
+    </div>
+  )}
+  <div class:list={['sl-gutter pb-16 lg:pb-24 lg:pl-[5vw]', showAdvisor ? 'pt-16 lg:pt-24' : 'pt-8 lg:pt-24']}>
+    {showAdvisor && (
+      <>
+        <h2 id="sl-faq-title" class="sl-title">{title}</h2>
+        <p class="mt-5 mb-10 text-lg leading-relaxed">{description}</p>
+      </>
+    )}
+    {items.map((item, index) => (
+      <details class="sl-faq border-t border-brand-light/30 last:border-b" open={index === 0}>
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-heading text-xl leading-snug font-semibold transition-colors duration-300 hover:text-brand-primary lg:text-2xl">
+          <span class="text-pretty">{item.question}</span>
+          <SolisIcon name="plus" class="sl-faq__sign mt-1 shrink-0 text-brand-primary" />
+        </summary>
+        <p class="mt-0 mb-7 max-w-[42rem] text-base leading-relaxed text-pretty text-brand-light/90 lg:text-lg">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .sl-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sl-faq :global(.sl-faq__sign) {
+    transition: rotate 0.4s var(--sl-ease);
+  }
+
+  .sl-faq[open] :global(.sl-faq__sign) {
+    rotate: 45deg;
+  }
+
+  .sl-faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.4s var(--sl-ease), content-visibility 0.4s allow-discrete;
+    interpolate-size: allow-keywords;
+  }
+
+  .sl-faq[open]::details-content {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-faq :global(.sl-faq__sign),
+    .sl-faq::details-content {
+      transition: none;
+    }
+  }
+</style>

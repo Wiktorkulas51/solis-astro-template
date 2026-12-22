@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "About Solis Energia",
+    "description": "Solis Energia is a local team in Lublin. Who we are, where we work and the promises we make before every installation."
+  },
+  "label": "About",
+  "heroImage": {
+    "src": "/images/demo/advisor-visit.webp",
+    "alt": "Solis Energia advisor visiting a house to check the roof",
+    "note": "Team with 12 years in business"
+  },
+  "tagline": "About us",
+  "title": "A small local team that shows the numbers first.",
+  "lead": "We design and install solar panels, heat pumps and batteries for houses in Lublin and the towns around it. Every project starts with an honest estimate.",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "body": "Solis Energia is a team of engineers, electricians and advisors. The advisor who visits your house is the person you call afterwards, so nobody passes you from desk to desk."
+    },
+    {
+      "heading": "Where we work",
+      "body": "We work in Lublin and within about 60 km of the city. Most of our clients live in houses built before 2010, where the roof, the wiring and the heating all need a look before any new equipment goes in."
+    },
+    {
+      "heading": "What we promise",
+      "body": "We give a written estimate with production, bills and payback in numbers. If the battery does not pay off for your house, we say so. We do not sell equipment that does not fit the roof or the bill."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,223 @@
+---
+// The subsidy as a time axis: every block is as wide as its step is long, so the thin sliver of the installation
+// stands next to months of waiting. The blocks hang from the yellow ground into the night, the selected one lowest.
+// On phones (and without scripts) all steps are listed, each with its own place on the same axis.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { subsidies } = getContent(locale);
+const total = subsidies.steps.reduce((sum, step) => sum + step.weeks[1], 0);
+const share = (weeks: number) => `${((weeks / total) * 100).toFixed(3)}%`;
+const steps = subsidies.steps.map((step, index) => ({
+  ...step,
+  start: share(subsidies.steps.slice(0, index).reduce((sum, item) => sum + item.weeks[1], 0)),
+  length: share(step.weeks[1]),
+  // The part of the block that is certain. The rest, up to the longest variant, is drawn lighter.
+  sure: `${Math.round((step.weeks[0] / step.weeks[1]) * 100)}%`,
+}));
+const weeksInMonth = 4.345;
+const months = Array.from({ length: Math.floor(total / weeksInMonth) }, (_, index) => index + 1);
+const facts = [
+  { label: t('solis.who'), key: 'who' },
+  { label: t('solis.amount'), key: 'amount' },
+] as const;
+---
+
+<section class="sl-sub sl-dark bg-brand-dark text-brand-light" aria-labelledby="sl-sub-title" data-sl-sub>
+  <div class="sl-gutter grid gap-x-16 gap-y-5 bg-brand-primary pt-16 pb-12 text-brand-dark lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:pt-20 lg:pb-14">
+    <h2 id="sl-sub-title" class="sl-title">{subsidies.title}</h2>
+    <p class="m-0 max-w-[36rem] text-lg leading-relaxed text-pretty">{subsidies.description}</p>
+  </div>
+
+  <div class="sl-sub__axis relative hidden lg:block">
+    <div class="flex h-full" role="tablist" aria-label={subsidies.title}>
+      {steps.map((step, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`sl-sub-tab-${index}`}
+          class="sl-sub__block relative h-full cursor-pointer border-0 bg-transparent p-0 text-brand-dark focus-visible:z-10 focus-visible:-outline-offset-4 focus-visible:outline-brand-dark"
+          style={`width:${step.length};--sure:${step.sure};--i:${index}`}
+          aria-controls={`sl-sub-panel-${index}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+        >
+          <span class="sl-sub__fill absolute inset-0" aria-hidden="true"></span>
+          <span class="sr-only">{step.title}, {step.duration}</span>
+          <span class="sl-sub__digit absolute top-0 left-0 font-heading font-bold" aria-hidden="true">{index + 1}</span>
+        </button>
+      ))}
+    </div>
+    <ol class="pointer-events-none absolute inset-x-0 bottom-0 m-0 list-none p-0 font-heading text-base font-semibold" aria-hidden="true">
+      {months.map((month) => (
+        <li class:list={['absolute bottom-0 border-brand-light pt-3 leading-none whitespace-nowrap', month === months.length ? '-translate-x-full border-r-2 pr-2' : 'border-l-2 pl-2']} style={`left:${share(month * weeksInMonth)}`}>{month} {t('solis.monthShort')}</li>
+      ))}
+    </ol>
+  </div>
+
+  <ol class="sl-sub__panels m-0 list-none p-0">
+    {steps.map((step, index) => (
+      <li class="sl-sub__panel pt-10 lg:pt-16" id={`sl-sub-panel-${index}`} data-active={index === 0 ? '' : undefined}>
+        <div class="mb-6 h-9 bg-brand-light/12 lg:hidden" aria-hidden="true">
+          <span class="sl-sub__fill block h-full" style={`margin-left:${step.start};width:${step.length};--sure:${step.sure}`}></span>
+        </div>
+        <div class="sl-gutter grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div>
+            <h3 class="m-0 font-heading text-3xl leading-none font-bold tracking-tight text-balance lg:text-4xl">{step.title}</h3>
+            <p class="sl-sub__time mt-3 mb-0 font-heading font-bold text-balance text-brand-primary lg:mt-5"><span class="sr-only">{t('solis.howLong')}: </span>{step.duration}</p>
+          </div>
+          <div>
+            <p class="m-0 max-w-[36rem] text-lg leading-relaxed text-pretty">{step.description}</p>
+            <dl class="m-0 mt-6 max-w-[36rem] lg:mt-8">
+              {facts.map((fact) => (
+                <div class="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-4 border-t border-brand-light/30 py-3">
+                  <dt class="text-base">{fact.label}</dt>
+                  <dd class="m-0 font-heading text-xl leading-tight font-semibold">{step[fact.key]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="sl-gutter m-0 pt-10 pb-16 text-base leading-relaxed text-brand-light/80 lg:pt-12 lg:pb-20"><span class="block max-w-[52rem]">{subsidies.note}</span></p>
+</section>
+
+<script>
+  function initAxis(root: HTMLElement, signal: AbortSignal) {
+    const wide = window.matchMedia('(min-width: 64rem)');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.sl-sub__panel')];
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panels.forEach((panel, i) => panel.toggleAttribute('data-active', i === index));
+      if (focus) tabs[index].focus();
+    };
+
+    // Phones list every step, so the tab roles only exist while the axis is on screen.
+    const sync = () => {
+      root.toggleAttribute('data-tabs', wide.matches);
+      panels.forEach((panel, i) => {
+        if (wide.matches) {
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tabs[i].id);
+        } else {
+          panel.removeAttribute('role');
+          panel.removeAttribute('aria-labelledby');
+        }
+      });
+    };
+    sync();
+    wide.addEventListener('change', sync, { signal });
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+
+    // The blocks drop out of the yellow ground one after another when the axis first shows.
+    const axis = root.querySelector<HTMLElement>('.sl-sub__axis')!;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.dataset.wait = '';
+    const enter = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      enter.disconnect();
+      delete root.dataset.wait;
+    }, { threshold: 0.35 });
+    enter.observe(axis);
+    signal.addEventListener('abort', () => enter.disconnect());
+  }
+
+  let lifetime = new AbortController();
+  document.addEventListener('astro:page-load', () => {
+    lifetime.abort();
+    lifetime = new AbortController();
+    document.querySelectorAll<HTMLElement>('[data-sl-sub]').forEach((root) => initAxis(root, lifetime.signal));
+  });
+</script>
+
+<style>
+  .sl-sub__axis {
+    height: clamp(17rem, 25vw, 25rem);
+  }
+
+  .sl-sub__fill {
+    background: linear-gradient(90deg, var(--color-brand-primary) var(--sure), var(--color-primary-container) var(--sure));
+  }
+
+  .sl-sub__block .sl-sub__fill {
+    transform-origin: top;
+    transform: scaleY(0.42);
+    transition: transform 0.7s var(--sl-ease);
+  }
+
+  .sl-sub__block + .sl-sub__block .sl-sub__fill {
+    left: 3px;
+  }
+
+  .sl-sub__block:hover .sl-sub__fill {
+    transform: scaleY(0.5);
+  }
+
+  .sl-sub__block[aria-selected='true'] .sl-sub__fill {
+    transform: scaleY(0.88);
+  }
+
+  [data-wait] .sl-sub__block .sl-sub__fill {
+    transform: scaleY(0);
+  }
+
+  .sl-sub[data-wait] .sl-sub__fill {
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  .sl-sub__digit {
+    padding: 0.35rem 0 0 0.65rem;
+    font-size: clamp(1.25rem, 2vw, 2.25rem);
+    line-height: 1;
+  }
+
+  .sl-sub__time {
+    font-size: clamp(2.5rem, 1.2rem + 4vw, 5.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  /* All panels share one cell, so the section keeps its height while the steps change. */
+  [data-tabs] .sl-sub__panels {
+    display: grid;
+  }
+
+  [data-tabs] .sl-sub__panel {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  [data-tabs] .sl-sub__panel[data-active] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.45s var(--sl-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-sub__fill,
+    [data-tabs] .sl-sub__panel[data-active] {
+      transition: none !important;
+    }
+  }
+</style>

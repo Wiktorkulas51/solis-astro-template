@@ -1,0 +1,30 @@
+{
+  "title": "Questions we hear most",
+  "description": "Short answers. The audit covers your house in detail.",
+  "items": [
+    {
+      "question": "Does solar still pay off after the net-billing change?",
+      "answer": "Yes, for most homes, but the payback is longer than it was under net metering. Panels pay off faster when you use power during the day or add a battery. We show both options in the audit with figures calculated for your bill."
+    },
+    {
+      "question": "Which subsidies can I get?",
+      "answer": "Solar panels and heat pumps often qualify for national or regional programs. The amounts and rules change every year. We check the open call with you and show each step in the quote."
+    },
+    {
+      "question": "What is net-billing?",
+      "answer": "Under net-billing, the power you send to the grid is bought back at a lower, market-based price, and you pay for the power you take from the grid. That is why a battery or a high share of own use matters more now."
+    },
+    {
+      "question": "Do panels work in winter and under snow?",
+      "answer": "They produce less in winter, but they still produce on cloudy days. Snow slides off steep roofs, and we check the mounting for the snow load in your area before installation."
+    },
+    {
+      "question": "Who services the system and what is the warranty?",
+      "answer": "We service the system and check the connections in the first two years for free. Panels carry a 25-year performance warranty, and the inverter and battery have their own warranty terms, which we explain in the quote."
+    },
+    {
+      "question": "How long does installation take?",
+      "answer": "A typical home system is installed in one to two days. The paperwork with the grid operator takes several weeks, and we handle it for you."
+    }
+  ]
+}

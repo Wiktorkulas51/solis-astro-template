@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Usługi",
+    "description": "Panele fotowoltaiczne, pompy ciepła i magazyny energii dla domów pod Lublinem. Koszty, czas montażu, kwoty dotacji i zwrot w przybliżonych danych."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "src": "/images/demo/solution-photovoltaics.webp",
+    "alt": "Panele fotowoltaiczne na dachu domu pod Lublinem"
+  },
+  "tagline": "Usługi",
+  "title": "Trzy sposoby, by płacić mniej za energię.",
+  "lead": "Wybierz jedną usługę albo połącz kilka. Każda zaczyna się od bezpłatnego audytu i kończy jasną wyceną, a formalności załatwiamy za Ciebie.",
+  "sections": [
+    {
+      "heading": "Panele fotowoltaiczne",
+      "body": "Panele na dachu, dobrane do rocznego zużycia, z formalnościami przyłączeniowymi i 25-letnią gwarancją wydajności paneli."
+    },
+    {
+      "heading": "Pompy ciepła",
+      "body": "Pompa ciepła, która zastępuje kocioł, z krokami dotacji pokazanymi w wycenie, zanim cokolwiek podpiszesz."
+    },
+    {
+      "heading": "Magazyny energii",
+      "body": "Magazyn, który przechowuje nadwyżkę z dnia, dzięki czemu wieczorem zużywasz więcej własnego prądu."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  }
+}

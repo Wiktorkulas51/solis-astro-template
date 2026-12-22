@@ -1,0 +1,103 @@
+/*
+ * Solis: shared pieces of the look. Colours come only from the theme tokens (design/default.md).
+ * Sun yellow and night are full grounds, photos run from edge to edge, corners stay straight.
+ */
+:root {
+  --sl-font-display: "Familjen Grotesk Variable", "Segoe UI", sans-serif;
+  --sl-font-body: "Golos Text Variable", "Segoe UI", sans-serif;
+  --sl-gutter: clamp(1.25rem, 0.5rem + 3.6vw, 4rem);
+  --sl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body {
+  color: var(--color-brand-dark);
+  font-family: var(--sl-font-body);
+  background: var(--color-brand-light);
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-dark);
+}
+
+/* In a layer, so blocks on a screen edge can pull the outline inside. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-brand-dark);
+    outline-offset: 3px;
+  }
+
+  .sl-dark :focus-visible {
+    outline-color: var(--color-brand-primary);
+  }
+}
+
+/* Main action: cut corners like a monocrystalline solar cell. Browsers without corner-shape show small rounding. */
+.sl-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 0.75rem;
+  corner-shape: bevel;
+  background: var(--color-brand-dark);
+  color: var(--color-brand-primary);
+  font: 700 1.25rem/1 var(--sl-font-display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s var(--sl-ease), color 0.3s var(--sl-ease);
+}
+
+.sl-cta:hover {
+  background: var(--color-brand-light);
+  color: var(--color-brand-dark);
+}
+
+.sl-gutter {
+  padding-inline: var(--sl-gutter);
+}
+
+.sl-title {
+  margin: 0;
+  font: 700 clamp(2.5rem, 1.6rem + 3.2vw, 4.75rem) / 0.96 var(--sl-font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* On night grounds. */
+.sl-cta--sun {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-dark);
+}
+
+/* Text link with an underline that leaves to the right on hover. */
+.sl-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.4s var(--sl-ease), color 0.3s var(--sl-ease);
+}
+
+.sl-link:hover,
+.group:hover .sl-link--group {
+  background-size: 0% 1.5px;
+  background-position: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-cta,
+  .sl-link {
+    transition: none;
+  }
+}

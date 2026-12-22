@@ -1,0 +1,84 @@
+---
+// Header of the inner pages. `scene` shows the house at one hour of the day, `image` a photo down the right edge,
+// and without either the title stands on a plain ground that the next section continues.
+import { imageBase, sceneSrcset, skyTops, type SceneState } from './day-scene';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  label?: string;
+  parent?: { label: string; href: string };
+  cta?: { label: string; href: string };
+  /** By default the button leads to the audit form on the target page. */
+  plainCta?: boolean;
+  scene?: SceneState;
+  image?: { src?: string; alt?: string };
+  ground?: 'sun' | 'sky' | 'light';
+}
+
+const { title, lead, label, parent, cta, plainCta = false, scene, image, ground = 'sun' } = Astro.props;
+const night = scene === 'dusk' || scene === 'night' || scene === 'winter-night';
+const grounds = { sun: 'bg-brand-primary', sky: 'bg-tertiary-container', light: 'bg-brand-light' };
+---
+
+<header
+  class:list={[
+    'sl-ph relative isolate overflow-clip',
+    night ? 'sl-dark text-brand-light' : 'text-brand-dark',
+    scene ? 'sl-ph--scene' : grounds[ground],
+    image && 'grid lg:grid-cols-[minmax(0,1fr)_50vw]',
+  ]}
+  style={scene && `background-color:rgb(${skyTops[scene].join(' ')})`}
+>
+  {scene && (
+    <img class="sl-ph__scene absolute -z-10" src={`${imageBase}/${scene}.webp`} srcset={sceneSrcset(scene)} sizes="(min-width: 72rem) 100vw, 175vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
+  )}
+  <div class:list={['sl-gutter pt-28 lg:pt-34', image ? 'pb-12 lg:pr-12 lg:pb-20' : !scene && 'pb-12 lg:pb-16']}>
+    {label && <Breadcrumbs label={label} parent={parent} />}
+    <h1 class:list={['sl-title', scene || image ? 'sl-ph__title' : 'max-w-[15em]']}>{title}</h1>
+    {lead && <p class:list={['mt-5 mb-0 text-lg leading-relaxed text-pretty', scene ? 'max-w-[34rem] min-[72rem]:max-w-[min(27rem,33vw)]' : 'max-w-[38rem]']}>{lead}</p>}
+    {cta && <a class:list={['sl-cta mt-8', night && 'sl-cta--sun']} href={plainCta ? cta.href : `${cta.href}#audit`}>{cta.label}</a>}
+  </div>
+  {scene && <div class="h-[76vw] min-[72rem]:hidden" aria-hidden="true"></div>}
+  {image && (
+    <div class="relative h-[100vw] max-h-[44rem] lg:h-auto lg:max-h-none lg:min-h-[clamp(38rem,52vw,54rem)]">
+      <img class="absolute inset-0 h-full w-full object-cover object-[50%_22%]" src={image.src} alt={image.alt ?? ''} width="1122" height="1402" fetchpriority="high" decoding="async" />
+    </div>
+  )}
+</header>
+
+<style>
+  .sl-ph__title {
+    font-size: clamp(2.5rem, 3.9vw, 4.75rem);
+  }
+
+  .sl-ph__scene {
+    width: 175vw;
+    max-width: none;
+    height: auto;
+    left: -63vw;
+    bottom: 0;
+    mask-image: linear-gradient(transparent, black 14%);
+  }
+
+  @media (min-width: 72rem) {
+    .sl-ph--scene {
+      height: clamp(37rem, 58vw, 58rem);
+    }
+
+    /* The house starts at 40% of the frame, the text keeps to the sky left of it. */
+    .sl-ph--scene .sl-ph__title {
+      max-width: 35vw;
+    }
+
+    .sl-ph__scene {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 70%;
+      mask-image: none;
+    }
+  }
+</style>

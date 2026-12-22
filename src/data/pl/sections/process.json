@@ -1,0 +1,18 @@
+{
+  "title": "Od pierwszej rozmowy do podłączenia do sieci.",
+  "description": "Trzy kroki, jeden doradca i cena, którą znasz, zanim zaczniemy pracę.",
+  "steps": [
+    {
+      "title": "Bezpłatny audyt",
+      "description": "Patrzymy na dach, rachunki i to, czym ogrzewasz dom. To jedna wizyta, około godziny."
+    },
+    {
+      "title": "Jasna wycena",
+      "description": "W ciągu trzech dni dostajesz moc instalacji, cenę, kroki dotacji i zwrot liczbami."
+    },
+    {
+      "title": "Montaż i formalności",
+      "description": "Montujemy w ciągu jednego do dwóch dni i prowadzimy sprawy z operatorem sieci oraz dotacją do końca."
+    }
+  ]
+}

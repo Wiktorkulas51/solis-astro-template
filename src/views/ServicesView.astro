@@ -1,0 +1,19 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/solis/PageHeader.astro';
+import Solutions from '@components/solis/Solutions.astro';
+import Subsidies from '@components/solis/Subsidies.astro';
+import AuditForm from '@components/solis/AuditForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { servicesPage: page } = getContent(locale);
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHeader title={page.title} lead={page.lead} label={page.label} />
+  <Solutions showHead={false} />
+  <Subsidies />
+  <AuditForm />
+</Layout>

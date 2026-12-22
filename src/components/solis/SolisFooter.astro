@@ -1,0 +1,61 @@
+---
+// The night after the day: deep night ground, the logo cell hangs from the top edge like in the navigation.
+// Pages without the audit form (legal, 404) also get the invitation to the audit.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import SolisLogo from './SolisLogo.astro';
+
+const locale = getLocale(Astro);
+const { footer, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const year = new Date().getFullYear();
+// Company names such as "sp. z o.o." already end with a full stop, so the copyright line must not add a second one.
+const companyName = company.fullName.replace(/\.$/, '');
+const navColumns = footer.columns.filter((column) => !column.links.every((link) => footer.legal.some((item) => item.href === link.href)));
+const route = currentRoute(Astro.url);
+const invite = !route || ['privacy-policy', 'terms', 'cookies'].includes(route.id);
+---
+
+<footer class="sl-dark bg-secondary text-brand-light">
+  {invite && (
+    <div class="sl-gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-7 bg-brand-primary py-14 text-brand-dark lg:py-20">
+      <p class="sl-title">{footer.promo.title}</p>
+      <a class="sl-cta" href={`${routePath('contact', locale)}#audit`}>{footer.promo.ctaLabel}</a>
+    </div>
+  )}
+  <div class="grid grid-cols-2 gap-y-12 pb-14 lg:gap-x-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_auto] lg:pr-[var(--sl-gutter)]">
+    <div class="col-span-2 lg:col-span-1">
+      <div class:list={['inline-grid h-20 place-items-center px-[var(--sl-gutter)]', invite ? 'mt-10 h-auto' : 'bg-brand-primary']}><SolisLogo tone={invite ? 'cream' : 'ink'} /></div>
+      <p class="mt-8 mb-0 max-w-[30rem] px-[var(--sl-gutter)] text-base leading-relaxed text-pretty lg:pr-0">{footer.about}</p>
+    </div>
+    {navColumns.map((column) => (
+      <nav class="pl-[var(--sl-gutter)] lg:pl-0 lg:pt-14" aria-label={column.title}>
+        <p class="m-0 font-heading text-xl font-bold text-brand-primary">{column.title}</p>
+        <ul class="m-0 mt-3 list-none p-0">
+          {column.links.map((link) => (
+            <li><a class="inline-block py-1.5 text-base no-underline underline-offset-4 hover:underline" href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <address class="col-span-2 px-[var(--sl-gutter)] text-base leading-relaxed not-italic lg:col-span-1 lg:px-0 lg:pt-14">
+      <p class="m-0 font-heading text-xl font-bold text-brand-primary">{footer.contactTitle}</p>
+      <a class="mt-3 block font-heading text-4xl leading-tight font-bold tracking-tight whitespace-nowrap no-underline transition-colors duration-300 hover:text-brand-primary" href={phoneHref}>{company.phone}</a>
+      <a class="inline-block py-1.5 no-underline underline-offset-4 hover:underline" href={`mailto:${company.email}`}>{company.email}</a>
+      <span class="block">{company.address}, {company.zipCode} {company.city}</span>
+      <span class="mt-1 block max-w-[20rem]">{company.hours}</span>
+    </address>
+  </div>
+  <div class="sl-gutter flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-brand-light/25 py-6 text-sm">
+    <p class="m-0">© {year} {companyName}. {footer.copyrightText}</p>
+    <nav aria-label={footer.aria.legalDocs}>
+      <ul class="m-0 flex list-none flex-wrap gap-x-6 p-0">
+        {footer.legal.map((link) => (
+          <li><a class="inline-block py-1 no-underline underline-offset-4 hover:underline" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <p class="m-0">{footer.attribution.prefix} <a class="underline underline-offset-4" href={footer.attribution.href} rel="noopener" target="_blank">{footer.attribution.linkLabel}</a></p>
+  </div>
+</footer>

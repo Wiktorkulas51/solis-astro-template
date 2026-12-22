@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Magazyny energii pod Lublinem",
+    "description": "Magazyny energii dla domów pod Lublinem: dobór pojemności, czas montażu, kwoty dotacji i zwrot w przybliżonych danych."
+  },
+  "label": "Magazyny energii",
+  "heroImage": {
+    "src": "/images/demo/solution-energy-storage.webp",
+    "alt": "Magazyn energii zamontowany na ścianie garażu pod Lublinem",
+    "note": "Magazyn 10 kWh"
+  },
+  "tagline": "Usługi, magazyny energii",
+  "title": "Magazyn, który wykorzystuje nadwyżkę z dnia wieczorem.",
+  "lead": "Magazyn ma sens, gdy panele w południe dają więcej, niż zużywasz, a dom potrzebuje prądu po zachodzie słońca. Sprawdzamy oba warunki, zanim cokolwiek zaproponujemy.",
+  "sections": [
+    {
+      "heading": "Kiedy magazyn się zwraca",
+      "body": "Magazyn pomaga najbardziej, gdy zużywasz dużo prądu wieczorem, a panele już pokrywają zużycie w dzień. W domu, w którym nikt nie jest w ciągu dnia, liczby są inne i powiemy to wprost."
+    },
+    {
+      "heading": "Montaż",
+      "body": "Magazyn montujemy w garażu, pomieszczeniu gospodarczym albo na ścianie w budynku. Podłączamy go do istniejącego falownika, a montaż w większości domów zajmuje jeden dzień."
+    },
+    {
+      "heading": "Sterowanie i gwarancja",
+      "body": "Aplikacja pokazuje, kiedy magazyn się ładuje i rozładowuje. Dokładne warunki gwarancji magazynu przychodzą razem z wyceną."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Koszt, czas, dotacja i zwrot",
+    "headers": {
+      "size": "Pojemność magazynu",
+      "cost": "Orientacyjny koszt",
+      "duration": "Montaż",
+      "subsidy": "Dotacja",
+      "payback": "Zwrot z paneli"
+    },
+    "rows": [
+      { "size": "5 kWh", "cost": "ok. 18 000 zł", "duration": "1 dzień", "subsidy": "ok. 3 000 zł", "payback": "ok. 9 lat" },
+      { "size": "10 kWh", "cost": "ok. 28 000 zł", "duration": "1 dzień", "subsidy": "ok. 3 000 zł", "payback": "ok. 10 lat" },
+      { "size": "15 kWh", "cost": "ok. 37 000 zł", "duration": "1 do 2 dni", "subsidy": "ok. 3 000 zł", "payback": "ok. 11 lat" }
+    ],
+    "included": {
+      "title": "Co obejmuje",
+      "items": [
+        "Magazyn, mocowanie i okablowanie",
+        "Podłączenie do istniejącego falownika",
+        "Monitoring w aplikacji",
+        "Uruchomienie i formalności z operatorem sieci"
+      ]
+    },
+    "faq": {
+      "title": "Pytania o magazyny energii",
+      "items": [
+        {
+          "question": "Jak długo działa magazyn energii?",
+          "answer": "Magazyny litowe są projektowane na określoną liczbę cykli, mniej więcej na 15 lat. Dokładne warunki gwarancji wybranego modelu podajemy w wycenie."
+        },
+        {
+          "question": "Czy mogę dołożyć magazyn do paneli, które już mam?",
+          "answer": "Często tak, jeśli falownik na to pozwala. Sprawdzamy model falownika podczas audytu i mówimy, czy potrzebna jest wymiana."
+        },
+        {
+          "question": "Czy magazyn jest bezpieczny w garażu?",
+          "answer": "Montujemy w suchym miejscu bez mrozu, z wolną przestrzenią wokół urządzenia i zabezpieczeniem przeciwpożarowym zgodnym z modelem. Miejsce montażu jest częścią projektu."
+        }
+      ]
+    },
+    "note": "Koszty, kwoty dotacji i czasy zwrotu są orientacyjne."
+  }
+}

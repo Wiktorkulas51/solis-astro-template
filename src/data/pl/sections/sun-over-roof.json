@@ -1,0 +1,29 @@
+{
+  "title": "Słońce nad Twoim dachem",
+  "description": "Wybierz miesiąc i porę dnia. Słońce przesuwa się po swoim łuku, a Ty widzisz mniej więcej, ile dają panele, ile zużywa dom i co zostaje na magazyn lub do sieci.",
+  "controls": {
+    "month": "Miesiąc",
+    "timeOfDay": "Pora dnia"
+  },
+  "results": {
+    "production": "Produkcja",
+    "household": "Zużycie domu",
+    "surplus": "Nadwyżka do magazynu lub sieci"
+  },
+  "note": "Wartości są orientacyjne, dla instalacji 6,4 kWp w Lublinie. Rzeczywista produkcja zależy od kierunku dachu, zacienienia i pogody. Godziny wschodu i zachodu słońca są przybliżone, w czasie lokalnym.",
+  "months": [
+    { "name": "sty", "dailyKwh": 4.0, "sunrise": "07:20", "sunset": "16:10" },
+    { "name": "lut", "dailyKwh": 7.0, "sunrise": "06:55", "sunset": "16:50" },
+    { "name": "mar", "dailyKwh": 12.0, "sunrise": "05:50", "sunset": "17:45" },
+    { "name": "kwi", "dailyKwh": 17.5, "sunrise": "05:20", "sunset": "18:30" },
+    { "name": "maj", "dailyKwh": 24.5, "sunrise": "04:40", "sunset": "19:30" },
+    { "name": "cze", "dailyKwh": 29.0, "sunrise": "04:20", "sunset": "20:05" },
+    { "name": "lip", "dailyKwh": 29.5, "sunrise": "04:35", "sunset": "20:00" },
+    { "name": "sie", "dailyKwh": 26.5, "sunrise": "05:05", "sunset": "19:20" },
+    { "name": "wrz", "dailyKwh": 19.0, "sunrise": "05:45", "sunset": "18:20" },
+    { "name": "paź", "dailyKwh": 11.5, "sunrise": "06:20", "sunset": "17:05" },
+    { "name": "lis", "dailyKwh": 5.5, "sunrise": "06:55", "sunset": "16:10" },
+    { "name": "gru", "dailyKwh": 3.5, "sunrise": "07:25", "sunset": "15:55" }
+  ],
+  "householdProfile": [0.30, 0.26, 0.24, 0.24, 0.26, 0.40, 0.95, 1.60, 1.35, 0.80, 0.60, 0.55, 0.62, 0.58, 0.52, 0.55, 0.80, 1.10, 1.55, 1.95, 2.10, 1.60, 0.90, 0.50]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Ostatnie realizacje pod Lublinem",
+  "description": "Cztery projekty z okolic Lublina. Liczby są orientacyjne i pokazują skalę pracy, a nie gwarancję wyniku.",
+  "items": [
+    {
+      "city": "Świdnik",
+      "title": "Dom jednorodzinny, panele fotowoltaiczne",
+      "type": "PV",
+      "power": "6,4 kWp",
+      "annualSavings": "4 200 zł",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-swidnik.webp",
+        "alt": "Dom jednorodzinny w Świdniku z panelami fotowoltaicznymi na dachu",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Dom z panelami w Świdniku."
+      }
+    },
+    {
+      "city": "Lubartów",
+      "title": "Panele z magazynem w domu",
+      "type": "PV + magazyn",
+      "power": "8,1 kWp, magazyn 10 kWh",
+      "annualSavings": "5 600 zł",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-lubartow.webp",
+        "alt": "Dach z panelami fotowoltaicznymi i magazynem w garażu w Lubartowie",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Panele i magazyn w Lubartowie."
+      }
+    },
+    {
+      "city": "Puławy",
+      "title": "Pompa ciepła z panelami",
+      "type": "PV + pompa ciepła",
+      "power": "5,2 kWp, pompa 9 kW",
+      "annualSavings": "3 900 zł",
+      "year": "2026",
+      "image": {
+        "src": "/images/demo/project-pulawy.webp",
+        "alt": "Jednostka pompy ciepła przy domu w Puławach",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Pompa ciepła w Puławach."
+      }
+    },
+    {
+      "city": "Nałęczów",
+      "title": "Pompa ciepła w starszym domu",
+      "type": "Pompa ciepła",
+      "power": "Pompa ciepła 10 kW",
+      "annualSavings": "3 100 zł",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-naleczow.webp",
+        "alt": "Pompa ciepła i nowe rury grzewcze w domu w Nałęczowie",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Pompa ciepła w Nałęczowie."
+      }
+    }
+  ]
+}

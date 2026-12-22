@@ -1,0 +1,306 @@
+---
+// The next day: dawn behind the house on the left, the form as one light block down the right edge. The contact
+// page uses the same section as its header, at dusk and with contact details in place of the three figures.
+// No consent checkbox: a sentence above the button links to the privacy policy.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+import { imageBase, sceneSrcset, skyTops } from './day-scene';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  /** The contact page: the section carries the page title. */
+  asPage?: boolean;
+}
+
+const { asPage = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages: m, contactPage, company, services, hero } = getContent(locale);
+const card = contactPage.contactCard!;
+const [before, after] = contactPage.sections;
+const contacts = [
+  { label: card.phone, value: company.phone, href: `tel:${company.phone.replace(/\s+/g, '')}` },
+  { label: card.email, value: company.email, href: `mailto:${company.email}` },
+  { label: card.address, value: `${company.address}, ${company.zipCode} ${company.city}` },
+  { label: card.hours, value: company.hours },
+];
+const fields = m.defaultFields.filter((field) => field.type !== 'textarea');
+const textareas = m.defaultFields.filter((field) => field.type === 'textarea');
+const selects = [
+  m.heatingField,
+  m.serviceField && { ...m.serviceField, options: [...services.items.map((item) => item.title), m.serviceField.otherOption] },
+].filter((field) => field !== undefined);
+const id = (name: string) => `audit-${name}`;
+const scene = asPage ? 'dusk' : 'dawn';
+const Title = asPage ? 'h1' : 'h2';
+// The policy link replaces its own name inside the consent sentence, so the sentence works in every language.
+const [consentBefore, consentAfter = ''] = m.privacyNote.includes(m.privacyLinkLabel)
+  ? m.privacyNote.split(m.privacyLinkLabel)
+  : [`${m.privacyNote} `, '.'];
+---
+
+<section
+  id="audit"
+  class:list={['sl-audit grid lg:grid-cols-[minmax(0,1fr)_minmax(31rem,40vw)]', asPage ? 'text-brand-light' : 'text-brand-dark']}
+  style={`background:rgb(${skyTops[scene].join(' ')})`}
+  aria-labelledby="sl-audit-title"
+  data-sl-audit
+>
+  <div class="flex flex-col">
+    <div class="relative isolate flex-1 overflow-clip">
+    <img class="sl-audit__photo absolute -z-10" src={`${imageBase}/${scene}.webp`} srcset={sceneSrcset(scene)} sizes="(min-width: 64rem) 95vw, 175vw" alt="" width="1536" height="1024" loading={asPage ? 'eager' : 'lazy'} decoding="async" />
+    <div class:list={['sl-gutter lg:pr-10', asPage ? 'pt-28 lg:pt-30' : 'pt-16 lg:pt-20']}>
+      {asPage && <Breadcrumbs label={contactPage.label} />}
+      <Title id="sl-audit-title" class="sl-title sl-audit__title">{contactPage.title}</Title>
+      <p class="mt-5 mb-0 max-w-[34rem] text-lg leading-relaxed text-pretty">{contactPage.lead}</p>
+    </div>
+    <div class="h-[74vw] lg:h-[24vw]" aria-hidden="true"></div>
+    </div>
+    {asPage ? (
+      <dl class="m-0 grid gap-x-8 gap-y-4 bg-brand-primary px-[var(--sl-gutter)] py-7 text-brand-dark sm:grid-cols-2">
+        {contacts.map((item) => (
+          <div>
+            <dt class="text-base">{item.label}</dt>
+            <dd class="m-0 mt-0.5 font-heading text-xl leading-snug font-bold">{item.href ? <a class="sl-link" href={item.href}>{item.value}</a> : item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <dl class="m-0 grid grid-cols-3 gap-x-4 bg-brand-primary px-[var(--sl-gutter)] py-6 text-brand-dark lg:gap-x-8 lg:py-7">
+        {hero.highlights.map((item) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-1.5 text-sm leading-snug sm:text-base">{item.label}</dt>
+            <dd class="m-0 font-heading text-[clamp(1.75rem,3.6vw,3.5rem)] leading-none font-bold tracking-tight whitespace-nowrap">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+
+  <form
+    class:list={['sl-gutter bg-brand-light pt-12 pb-16 text-brand-dark lg:px-[3.2vw] lg:pb-16', asPage ? 'lg:pt-30' : 'lg:pt-20']}
+    method="post"
+    action={m.endpoint || undefined}
+    aria-label={m.heading}
+    novalidate
+    data-sl-form
+    data-endpoint={m.endpoint ?? ''}
+    data-msg-sending={m.submittingLabel}
+    data-msg-success={m.successMessage}
+    data-msg-error={m.errorMessage}
+    data-msg-network={m.networkError}
+    data-msg-demo={m.demoMessage ?? m.successMessage}
+    data-msg-required={t('solis.fieldRequired')}
+    data-msg-email={t('solis.fieldEmail')}
+  >
+    <h3 class="m-0 font-heading text-2xl leading-tight font-bold tracking-tight">{before.heading}</h3>
+    <p class="mt-2 mb-0 text-base leading-relaxed text-pretty">{before.body}</p>
+    <div class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      {fields.map((field, index) => (
+        <div class:list={['sl-field', fields.length % 2 === 1 && index === fields.length - 1 && 'sm:col-span-2']}>
+          <label for={id(field.name)}>{field.label}{field.required && <span aria-hidden="true"> *</span>}</label>
+          <input
+            id={id(field.name)}
+            name={field.name}
+            type={field.type as 'text' | 'tel' | 'email' | 'number'}
+            placeholder={field.placeholder}
+            required={field.required}
+            autocomplete={field.autoComplete}
+            inputmode={field.type === 'number' ? 'numeric' : undefined}
+            min={field.type === 'number' ? 0 : undefined}
+            aria-describedby={`${id(field.name)}-error`}
+          />
+          <span class="sl-field__error" id={`${id(field.name)}-error`}></span>
+        </div>
+      ))}
+      {selects.map((field) => (
+        <div class="sl-field">
+          <label for={id(field.name)}>{field.label}</label>
+          <select id={id(field.name)} name={field.name}>
+            <option value="">{field.placeholder}</option>
+            {field.options.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </div>
+      ))}
+      {textareas.map((field) => (
+        <div class="sl-field sm:col-span-2">
+          <label for={id(field.name)}>{field.label}</label>
+          <textarea id={id(field.name)} name={field.name} rows={3} placeholder={field.placeholder}></textarea>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 mb-0 text-sm leading-relaxed text-pretty">
+      {consentBefore}<a class="underline underline-offset-2" href={formatInternalLink(m.privacyHref)}>{m.privacyLinkLabel}</a>{consentAfter}
+    </p>
+    <button class="sl-cta mt-5 w-full disabled:opacity-60" type="submit" data-sl-submit>{m.submitLabel}</button>
+    <p class="sl-audit__status mt-4 mb-0 px-4 py-3 text-base leading-snug font-medium empty:hidden" role="status" aria-live="polite" data-sl-status></p>
+    <p class="mt-6 mb-0 text-base leading-relaxed text-pretty"><strong class="font-semibold">{after.heading}.</strong> {after.body}</p>
+  </form>
+</section>
+
+<script>
+  // Messages sit next to the fields. Nothing is sent unless the data holds an endpoint.
+  // ClientRouter replaces the form, so it is bound on every astro:page-load.
+  const initForms = () => document.querySelectorAll<HTMLFormElement>('[data-sl-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-sl-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-sl-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+    const check = (input: HTMLInputElement) => {
+      const error = form.querySelector<HTMLElement>(`#${input.id}-error`);
+      let message = '';
+      if (input.validity.valueMissing) message = form.dataset.msgRequired ?? '';
+      else if (input.validity.typeMismatch) message = form.dataset.msgEmail ?? '';
+      else if (!input.validity.valid) message = input.validationMessage;
+      input.toggleAttribute('aria-invalid', Boolean(message));
+      if (error) error.textContent = message;
+      return !message;
+    };
+    form.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+      input.addEventListener('blur', () => input.value && check(input));
+      input.addEventListener('input', () => input.hasAttribute('aria-invalid') && check(input));
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input'));
+      const invalid = inputs.filter((input) => !check(input));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        setStatus(form.dataset.msgDemo ?? '', 'info');
+        return;
+      }
+      submit?.setAttribute('disabled', '');
+      setStatus(form.dataset.msgSending ?? '', 'info');
+      try {
+        const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        setStatus(form.dataset.msgSuccess ?? '', 'success');
+      } catch (error) {
+        setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+      } finally {
+        submit?.removeAttribute('disabled');
+      }
+    });
+  });
+  document.addEventListener('astro:page-load', initForms);
+</script>
+
+<style>
+  /* Mirrored like the simulator, so the house stands left of the form. */
+  .sl-audit__photo {
+    width: 175vw;
+    max-width: none;
+    height: auto;
+    left: -10.9vw;
+    bottom: 0;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(transparent, black 14%);
+  }
+
+  .sl-audit__title {
+    font-size: clamp(2.5rem, 1.2rem + 3.3vw, 4.5rem);
+  }
+
+  .sl-audit {
+    --alert: color-mix(in oklab, var(--color-brand-accent) 82%, var(--color-brand-dark));
+  }
+
+  .sl-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sl-field label {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .sl-field input,
+  .sl-field select,
+  .sl-field textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.9rem;
+    border: 0;
+    border-bottom: 2px solid var(--color-brand-dark);
+    border-radius: 0;
+    background: var(--color-surface);
+    color: var(--color-brand-dark);
+    font: 500 1rem/1.4 var(--sl-font-body);
+    transition: background-color 0.2s;
+  }
+
+  /* A label in two lines must not push its select below the one next to it. */
+  .sl-field select {
+    margin-top: auto;
+  }
+
+  .sl-field:has(select) label {
+    padding-bottom: 0.4rem;
+  }
+
+  .sl-field ::placeholder {
+    color: color-mix(in oklab, var(--color-brand-dark) 62%, white);
+    opacity: 1;
+  }
+
+  .sl-field input:hover,
+  .sl-field select:hover,
+  .sl-field textarea:hover {
+    background: var(--color-tertiary-container);
+  }
+
+  .sl-field :focus-visible {
+    background: var(--color-surface);
+    outline: 3px solid var(--color-brand-dark);
+    outline-offset: 0;
+  }
+
+  .sl-field input[aria-invalid] {
+    border-color: var(--alert);
+  }
+
+  .sl-field__error {
+    padding-top: 0.35rem;
+    color: var(--alert);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .sl-field__error:empty {
+    display: none;
+  }
+
+  .sl-audit__status {
+    background: var(--color-brand-primary);
+  }
+
+  .sl-audit__status[data-tone='error'] {
+    background: var(--alert);
+    color: white;
+  }
+
+  @media (min-width: 64rem) {
+    /* Covers the left column with the house in its middle, whatever height the form gives the section. */
+    .sl-audit__photo {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 86% 100%;
+      mask-image: none;
+    }
+  }
+</style>

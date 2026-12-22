@@ -1,0 +1,30 @@
+{
+  "title": "Pytania, które słyszymy najczęściej",
+  "description": "Krótkie odpowiedzi. Szczegóły Twojego domu omawiamy podczas audytu.",
+  "items": [
+    {
+      "question": "Czy fotowoltaika nadal się opłaca po zmianie na net-billing?",
+      "answer": "Tak, w większości domów, ale zwrot trwa dłużej niż przy starym rozliczeniu net-metering. Panele zwracają się szybciej, gdy zużywasz prąd w ciągu dnia albo dodasz magazyn. Pokazujemy obie opcje w audycie, na podstawie Twojego zużycia i rachunków za prąd."
+    },
+    {
+      "question": "Jakie dotacje mogę dostać?",
+      "answer": "Fotowoltaika i pompy ciepła często kwalifikują się do programów krajowych lub wojewódzkich. Kwoty i zasady zmieniają się co roku. Sprawdzamy z Tobą aktualny nabór i pokazujemy każdy krok w wycenie."
+    },
+    {
+      "question": "Czym jest net-billing?",
+      "answer": "W net-billingu prąd, który oddajesz do sieci, jest odkupywany po niższej, rynkowej cenie, a za prąd pobrany z sieci płacisz normalnie. Dlatego magazyn albo wysoki udział własnego zużycia mają teraz większe znaczenie."
+    },
+    {
+      "question": "Czy panele działają zimą i pod śniegiem?",
+      "answer": "Zimą produkują mniej, ale nadal produkują także w pochmurne dni. Śnieg zsuwa się ze stromych dachów, a przed montażem sprawdzamy mocowanie pod kątem obciążenia śniegiem w Twojej okolicy."
+    },
+    {
+      "question": "Kto serwisuje instalację i jaka jest gwarancja?",
+      "answer": "Serwisujemy instalację i sprawdzamy połączenia przez pierwsze dwa lata bezpłatnie. Panele mają 25-letnią gwarancję wydajności, a falownik i magazyn mają własne warunki gwarancji, które wyjaśniamy w wycenie."
+    },
+    {
+      "question": "Ile trwa montaż?",
+      "answer": "Typowa instalacja domowa jest montowana w ciągu jednego do dwóch dni. Formalności z operatorem sieci zajmują kilka tygodni i załatwiamy je za Ciebie."
+    }
+  ]
+}

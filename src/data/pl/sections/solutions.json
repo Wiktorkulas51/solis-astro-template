@@ -1,0 +1,51 @@
+{
+  "title": "Trzy sposoby na niższy rachunek",
+  "description": "Zacznij od paneli, dołóż pompę ciepła, jeśli ogrzewanie to największy koszt, i magazyn, jeśli chcesz więcej własnego prądu wieczorem.",
+  "items": [
+    {
+      "title": "Panele fotowoltaiczne",
+      "description": "Panele na dachu wytwarzają prąd w ciągu dnia. Większość domów zużywa dużą jego część od razu, a reszta trafia do magazynu lub do sieci.",
+      "facts": [
+        { "value": "6,4 kWp", "label": "typowa instalacja domowa" },
+        { "value": "ok. 5 900 kWh", "label": "roczna produkcja" },
+        { "value": "25 lat", "label": "gwarancja wydajności paneli" }
+      ],
+      "href": "/services/photovoltaics/",
+      "image": {
+        "src": "/images/demo/solution-photovoltaics.webp",
+        "alt": "Panele fotowoltaiczne na dachu dwuspadowym domu pod Lublinem",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Panele na dachu."
+      }
+    },
+    {
+      "title": "Pompa ciepła",
+      "description": "Pompa ciepła zużywa niewiele prądu, żeby przenieść ciepło z powietrza do domu. Zastępuje kocioł i dobrze współpracuje z panelami.",
+      "facts": [
+        { "value": "3,8", "label": "sezonowa wydajność, średnia" },
+        { "value": "6 do 12 kW", "label": "typowe moce dla domu jednorodzinnego" },
+        { "value": "ok. 14 000 zł", "label": "typowa dotacja" }
+      ],
+      "href": "/services/heat-pumps/",
+      "image": {
+        "src": "/images/demo/solution-heat-pump.webp",
+        "alt": "Zewnętrzna jednostka pompy ciepła przy domu jednorodzinnym",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Pompa ciepła przy domu."
+      }
+    },
+    {
+      "title": "Magazyn energii",
+      "description": "Magazyn przechowuje nadwyżkę z dnia i oddaje ją wieczorem, kiedy dom zużywa najwięcej prądu.",
+      "facts": [
+        { "value": "10 kWh", "label": "typowa pojemność" },
+        { "value": "60 do 80%", "label": "udział własnego zużycia, szacunek" },
+        { "value": "15 lat", "label": "gwarancja magazynu" }
+      ],
+      "href": "/services/energy-storage/",
+      "image": {
+        "src": "/images/demo/solution-energy-storage.webp",
+        "alt": "Magazyn energii zamontowany na ścianie garażu",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Magazyn w garażu."
+      }
+    }
+  ]
+}

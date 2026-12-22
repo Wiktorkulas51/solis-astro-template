@@ -1,0 +1,138 @@
+---
+// Navigation as two blocks hanging from the top edge: a sun coloured logo cell on the left, a night coloured
+// menu on the right that ends with the audit button. The sky between them stays open.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import SolisLogo from './SolisLogo.astro';
+import SolisIcon from './SolisIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company } = getContent(locale);
+const route = currentRoute(Astro.url);
+const here = route ? routePath(route.id, locale) : Astro.url.pathname;
+const isActive = (href: string) => (href === routePath('home', locale) ? here === href : here.startsWith(href));
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<header
+  class="pointer-events-none fixed inset-x-0 top-0 z-[60] flex items-start justify-between transition-transform duration-500 ease-[var(--sl-ease)] motion-reduce:transition-none [&.is-hidden]:-translate-y-full"
+  data-sl-bar
+>
+  <div class="pointer-events-auto grid h-16 place-items-center bg-brand-primary px-5 lg:h-18 lg:px-8">
+    <SolisLogo tone="ink" />
+  </div>
+
+  <div class="sl-dark pointer-events-auto flex h-16 bg-brand-dark text-brand-light lg:h-18">
+    <nav class="hidden lg:block" aria-label={header.aria.navMain}>
+      <ul class="relative m-0 flex h-full list-none p-0 pl-3" data-sl-nav>
+        {header.items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="relative z-10 flex h-full items-center px-4 text-base font-medium no-underline focus-visible:-outline-offset-4 xl:px-5"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="sl-nav-line absolute bottom-0 left-0 h-1 bg-brand-primary" aria-hidden="true"></li>
+      </ul>
+    </nav>
+    <a
+      class="flex items-center gap-2 px-4 font-heading text-lg font-semibold whitespace-nowrap no-underline transition-colors duration-300 hover:text-brand-primary focus-visible:-outline-offset-4 sm:px-5"
+      href={phoneHref}
+      aria-label={`${t('solis.call')} ${company.phone}`}
+    >
+      <SolisIcon name="phone" class="lg:hidden" />
+      <span class="hidden sm:inline">{company.phone}</span>
+    </a>
+    <div class="sl-bar-lang hidden items-center pr-3 lg:flex">
+      <LanguageSwitcher tone="dark" />
+    </div>
+    <a
+      class="hidden items-center bg-brand-primary px-6 font-heading text-lg font-semibold whitespace-nowrap text-brand-dark no-underline transition-colors duration-300 hover:bg-brand-light focus-visible:-outline-offset-4 focus-visible:outline-brand-dark sm:flex lg:px-7"
+      href={`${routePath('contact', locale)}#audit`}
+    >
+      {t('solis.auditTab')}
+    </a>
+    <button
+      type="button"
+      class="flex cursor-pointer items-center gap-2 border-0 bg-transparent pr-5 pl-3 font-heading text-lg font-semibold text-brand-light focus-visible:-outline-offset-4 sm:pl-5 lg:hidden"
+      data-navbar-toggle
+      aria-controls="site-nav-drawer"
+      aria-expanded="false"
+      aria-label={header.aria.menuOpen}
+    >
+      <SolisIcon name="menu" />
+      <span>{t('solis.menu')}</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  // The bar leaves on the way down and returns on the way up. The element is looked up on every run,
+  // because ClientRouter replaces it while the window listener stays.
+  let last = window.scrollY;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const bar = document.querySelector<HTMLElement>('[data-sl-bar]');
+    if (!bar) return;
+    const y = window.scrollY;
+    if (y < 120 || y < last - 2) bar.classList.remove('is-hidden');
+    else if (y > last + 2) bar.classList.add('is-hidden');
+    last = y;
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+
+  // The line rests under the current page and follows the pointer or keyboard focus.
+  const initLine = () => {
+    const list = document.querySelector<HTMLElement>('[data-sl-nav]');
+    if (!list) return;
+    const current = () => list.querySelector<HTMLElement>('[aria-current]');
+    const move = (link: HTMLElement | null) => {
+      list.style.setProperty('--line-w', link ? `${link.offsetWidth}` : '0');
+      if (link) list.style.setProperty('--line-x', `${(link.parentElement as HTMLElement).offsetLeft}px`);
+    };
+    const follow = (event: Event) => {
+      const link = (event.target as HTMLElement).closest<HTMLElement>('a');
+      if (link) move(link);
+    };
+    list.addEventListener('pointerover', follow);
+    list.addEventListener('focusin', follow);
+    list.addEventListener('pointerleave', () => move(current()));
+    list.addEventListener('focusout', () => move(current()));
+    move(current());
+  };
+  document.addEventListener('astro:page-load', () => {
+    update();
+    initLine();
+  });
+</script>
+
+<style>
+  .sl-nav-line {
+    width: 1px;
+    transform: translateX(var(--line-x, 0)) scaleX(var(--line-w, 0));
+    transform-origin: left;
+    transition: transform 0.45s var(--sl-ease);
+  }
+
+  .sl-bar-lang :global(.lang-menu__toggle) {
+    background: transparent;
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-nav-line {
+      transition: none;
+    }
+  }
+</style>

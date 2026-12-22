@@ -1,0 +1,81 @@
+{
+  "submitLabel": "Zamawiam bezpłatny audyt",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy zgłoszenie",
+  "loadingMessage": "Chwila cierpliwości, formularz jest właśnie wysyłany.",
+  "successTitle": "Zgłoszenie przyjęte",
+  "errorTitle": "Nie udało się wysłać zgłoszenia",
+  "resetLabel": "Wyślij kolejne zgłoszenie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Doradca zadzwoni w ciągu jednego dnia roboczego, żeby ustalić termin audytu.",
+  "errorMessage": "Coś poszło nie tak. Spróbuj ponownie później.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, potwierdzasz zapoznanie się z polityką prywatności. Dane wykorzystujemy tylko do przygotowania audytu.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Bezpłatny audyt energetyczny",
+  "intro": "Podaj średni rachunek i to, czym ogrzewasz dom. Odpowiadamy w ciągu jednego dnia roboczego i umawiamy wizytę.",
+  "endpoint": "",
+  "demoMessage": "Dziękujemy za wiadomość. Formularz nie ma jeszcze podłączonego odbiorcy, więc nic nie zostało wysłane.",
+  "serviceField": {
+    "name": "service",
+    "label": "Interesuje mnie",
+    "placeholder": "Wybierz usługę",
+    "otherOption": "Jeszcze nie wiem"
+  },
+  "heatingField": {
+    "name": "heating",
+    "label": "Czym ogrzewasz dom?",
+    "placeholder": "Wybierz opcję",
+    "options": ["Kocioł gazowy", "Kocioł na węgiel lub drewno", "Ogrzewanie elektryczne", "Pompa ciepła już działa", "Inne"]
+  },
+  "rodoConsent": "Wyrażam zgodę na przetwarzanie moich danych w celu przygotowania audytu, zgodnie z",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Nowak",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna@example.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "city",
+      "label": "Miejscowość",
+      "type": "text",
+      "required": true,
+      "placeholder": "Świdnik"
+    },
+    {
+      "name": "monthlyBill",
+      "label": "Rachunek za prąd (zł/mies.)",
+      "type": "number",
+      "required": true,
+      "placeholder": "350"
+    },
+    {
+      "name": "message",
+      "label": "Co jeszcze warto wiedzieć",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Kierunek dachu, wiek domu, plany na samochód elektryczny.",
+      "rows": 4
+    }
+  ]
+}

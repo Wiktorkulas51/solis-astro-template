@@ -1,0 +1,14 @@
+---
+// The audit section is the whole page, at dusk: title and contact details on the left, the form on the right.
+import Layout from '@layouts/Layout.astro';
+import AuditForm from '@components/solis/AuditForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { contactPage: page } = getContent(locale);
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <AuditForm asPage />
+</Layout>

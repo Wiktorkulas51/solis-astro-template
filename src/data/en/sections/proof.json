@@ -1,0 +1,13 @@
+{
+  "title": "A local team that answers the phone.",
+  "description": "We are based in Lublin and install in the surrounding towns. The same engineer who visits you does the installation, and the same advisor answers when you call after the handover.",
+  "image": {
+    "alt": "Solis Energia installation team in front of their van",
+    "placeholder": "Photo slot, 4:5. Team in front of a van."
+  },
+  "stats": [
+    { "value": "12 years", "label": "in business" },
+    { "value": "1,400+", "label": "installations in the Lublin region" },
+    { "value": "3 days", "label": "to a written quote after the audit" }
+  ]
+}

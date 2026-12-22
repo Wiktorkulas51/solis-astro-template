@@ -1,0 +1,26 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+interface Props {
+  label: string;
+  parent?: { label: string; href: string };
+}
+
+const { label, parent } = Astro.props;
+const locale = getLocale(Astro);
+const { breadcrumbs } = getContent(locale);
+---
+
+<nav class="mb-5 flex flex-wrap gap-x-2.5 text-base" aria-label={breadcrumbs.ariaLabel}>
+  <a class="underline-offset-4 hover:underline" href={routePath('home', locale)}>{breadcrumbs.homeLabel}</a>
+  <span aria-hidden="true">/</span>
+  {parent && (
+    <>
+      <a class="underline-offset-4 hover:underline" href={parent.href}>{parent.label}</a>
+      <span aria-hidden="true">/</span>
+    </>
+  )}
+  <span aria-current="page">{label}</span>
+</nav>

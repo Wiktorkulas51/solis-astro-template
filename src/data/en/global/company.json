@@ -1,0 +1,23 @@
+{
+  "fullName": "Solis Energia sp. z o.o.",
+  "name": "Solis Energia",
+  "branding": {
+    "icon": "sun",
+    "font": "Manrope",
+    "tagline": "Power for your home, with honest numbers.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Solar panels, heat pumps and home batteries for homes in Lublin.",
+  "email": "hello@solis-energia.pl",
+  "phone": "+48 81 412 58 03",
+  "address": "ul. Słoneczna 12",
+  "zipCode": "20-001",
+  "city": "Lublin",
+  "hours": "Monday to Friday, 8:00 AM to 6:00 PM. Saturday, 9:00 AM to 1:00 PM.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://linkedin.com/"
+  }
+}

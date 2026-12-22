@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Solis Energia | Fotowoltaika, pompy ciepła i magazyny w Lublinie",
+  "defaultDescription": "Fotowoltaika, pompy ciepła i magazyny energii dla domów pod Lublinem. Bezpłatny audyt, czytelne liczby i kroki dotacji.",
+  "defaultOgImage": "/og-image.jpg",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

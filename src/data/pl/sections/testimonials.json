@@ -1,0 +1,24 @@
+{
+  "title": "Co mówią nasi klienci.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 128 opinii"
+  },
+  "items": [
+    {
+      "quote": "Doradca pokazał mi rachunek za pierwszy rok z panelami i bez nich. Liczby wyszły niższe, niż liczyłem, i dlatego im uwierzyłem.",
+      "author": "Tomasz K.",
+      "role": "Panele, Świdnik"
+    },
+    {
+      "quote": "Bałam się papierologii przy dotacji. Wypełnili formularze, ja podpisałam w trzech miejscach, a dotacja przyszła wiosną.",
+      "author": "Marta W.",
+      "role": "Pompa ciepła, Puławy"
+    },
+    {
+      "quote": "Magazyn nie sprawił, że rachunek zniknął, i powiedzieli mi to, zanim go kupiłem. Wieczorami zużywam teraz głównie własny prąd.",
+      "author": "Piotr S.",
+      "role": "Panele i magazyn, Lubartów"
+    }
+  ]
+}

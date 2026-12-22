@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Fotowoltaika pod Lublinem",
+    "description": "Panele fotowoltaiczne dla domów pod Lublinem: dobór mocy, czas montażu, koszt, kwoty dotacji i zwrot w przybliżonych danych."
+  },
+  "label": "Fotowoltaika",
+  "heroImage": {
+    "src": "/images/demo/solution-photovoltaics.webp",
+    "alt": "Panele fotowoltaiczne na dachu dwuspadowym domu pod Lublinem",
+    "note": "Instalacja 6,4 kWp"
+  },
+  "tagline": "Usługi, fotowoltaika",
+  "title": "Panele dobrane do dachu i do rachunku.",
+  "lead": "Sprawdzamy kierunek dachu, zacienienie i roczne zużycie, a potem proponujemy instalację, która pokrywa większość zużycia w ciągu dnia.",
+  "sections": [
+    {
+      "heading": "Jak dobieramy moc",
+      "body": "Mierzymy dach, sprawdzamy zacienienie i porównujemy roczne zużycie z szacunkiem produkcji. Moc dobieramy do tego, co dom naprawdę zużywa, a nie do największego dachu, jaki da się zapełnić."
+    },
+    {
+      "heading": "Montaż",
+      "body": "Typową instalację domową montujemy w ciągu jednego do dwóch dni. Montujemy panele, falownik i monitoring, a wszystko testujemy razem z Tobą przed wyjazdem."
+    },
+    {
+      "heading": "Rozliczenie i zwrot",
+      "body": "Załatwiamy przyłączenie do sieci i formalności. W net-billingu magazyn często poprawia zwrot, a obie opcje pokazujemy w wycenie."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Koszt, czas, dotacja i zwrot",
+    "headers": {
+      "size": "Moc instalacji",
+      "cost": "Orientacyjny koszt",
+      "duration": "Montaż",
+      "subsidy": "Dotacja",
+      "payback": "Zwrot"
+    },
+    "rows": [
+      { "size": "4 kWp", "cost": "ok. 24 000 zł", "duration": "1 dzień", "subsidy": "ok. 5 000 zł", "payback": "ok. 6 lat" },
+      { "size": "6,4 kWp", "cost": "ok. 32 000 zł", "duration": "1 do 2 dni", "subsidy": "ok. 5 000 zł", "payback": "ok. 7 lat" },
+      { "size": "8 kWp", "cost": "ok. 38 000 zł", "duration": "2 dni", "subsidy": "ok. 5 000 zł", "payback": "ok. 8 lat" }
+    ],
+    "included": {
+      "title": "Co obejmuje",
+      "items": [
+        "Oględziny dachu i szacunek produkcji",
+        "Panele, falownik i system montażowy",
+        "Formalności przyłączeniowe i kontakt z operatorem sieci",
+        "Aplikację monitoringu i wizytę serwisową w drugim roku"
+      ]
+    },
+    "faq": {
+      "title": "Pytania o fotowoltaikę",
+      "items": [
+        {
+          "question": "Czy dach musi być skierowany na południe?",
+          "answer": "Nie zawsze. Dachy wschodnie i zachodnie też dobrze produkują, a nieco niższy uzysk często rekompensuje lepsze dopasowanie do wieczornego zużycia."
+        },
+        {
+          "question": "Ile powierzchni dachu potrzebuję?",
+          "answer": "Instalacja 6,4 kWp potrzebuje około 28 do 32 metrów kwadratowych dachu, zależnie od modelu paneli. Powierzchnię sprawdzamy podczas audytu."
+        },
+        {
+          "question": "Co dzieje się z panelami po zakończeniu życia?",
+          "answer": "Panele są odbierane i przetwarzane zgodnie z zasadami zwrotu zużytego sprzętu. Opisujemy ten proces w wycenie i demontujemy starą instalację, gdy trzeba ją wymienić."
+        }
+      ]
+    },
+    "note": "Koszty, kwoty dotacji i czasy zwrotu są orientacyjne."
+  }
+}

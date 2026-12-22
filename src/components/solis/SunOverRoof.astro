@@ -1,0 +1,525 @@
+---
+// "Sun over your roof": the hour and the month relight a real photo of the house. The 24 bars at the bottom are
+// the daily output, they double as the hour slider and grow out of the yellow ground of the next section.
+// Output model: the daily energy from the data spread as sin² between sunrise and sunset.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { sceneSrcset, skyClip, skyTops, summerStates, winterStates } from './day-scene';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { sunOverRoof: data } = getContent(locale);
+const defaultMonth = 5;
+const defaultHour = 13;
+const hours = Array.from({ length: 24 }, (_, hour) => hour);
+const config = {
+  months: data.months,
+  profile: data.householdProfile,
+  locale: locale === 'pl' ? 'pl-PL' : 'en-GB',
+  tops: skyTops,
+  labels: {
+    production: data.results.production,
+    household: data.results.household,
+    surplus: data.results.surplus,
+    fromGrid: t('solis.fromGrid'),
+  },
+};
+---
+
+<section
+  id="sun-over-roof"
+  class="sl-sor group/sor relative isolate flex flex-col overflow-clip text-brand-dark transition-colors duration-500 data-[tone=dark]:text-brand-light min-[72rem]:h-[clamp(47rem,64vw,66rem)]"
+  aria-labelledby="sl-sor-title"
+  data-sl-sor
+  data-tone="light"
+  data-config={JSON.stringify(config)}
+>
+  <div class="sl-sor__photo absolute -z-10" data-sor-photo aria-hidden="true">
+    {[summerStates, winterStates].map((states, season) => (
+      <div class="absolute inset-0 isolate" style={season ? 'opacity:0' : undefined} data-sor-season>
+        {states.map((state) => (
+          <img
+            class="absolute inset-0 h-full w-full"
+            style={state === 'noon' ? undefined : 'opacity:0'}
+            srcset={state === 'noon' ? sceneSrcset(state) : undefined}
+            data-srcset={sceneSrcset(state)}
+            sizes="(min-width: 72rem) 100vw, 175vw"
+            data-state={state}
+            alt=""
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+      </div>
+    ))}
+    <div class="absolute inset-0" style={`clip-path: polygon(${skyClip})`}>
+      <span class="sl-sor__sun absolute rounded-full" data-sor-sun></span>
+    </div>
+  </div>
+
+  <div class="sl-gutter grid gap-y-7 pt-16 min-[72rem]:grid-cols-[minmax(0,1fr)_33vw] min-[72rem]:items-start min-[72rem]:gap-x-12 min-[72rem]:pt-24">
+    <div>
+      <h2 id="sl-sor-title" class="sl-title sl-sor__title">{data.title}</h2>
+      <p class="mt-5 mb-0 max-w-[37rem] text-base leading-relaxed text-pretty">{data.description}</p>
+    </div>
+
+    <div class="grid gap-y-3 min-[72rem]:gap-y-10">
+      <div>
+        <fieldset class="-mx-[var(--sl-gutter)] mt-0 mb-0 border-0 min-[72rem]:mx-0 bg-brand-dark p-0 text-brand-light">
+          <legend class="sr-only">{data.controls.month}</legend>
+          <div class="relative grid grid-cols-12 min-[72rem]:grid-cols-6" data-sor-months>
+            <span class="sl-sor__pick absolute top-0 left-0 bg-brand-primary" aria-hidden="true"></span>
+            {data.months.map((month, index) => (
+              <label class="relative grid h-12 cursor-pointer place-items-center font-heading text-sm font-semibold sm:text-lg transition-colors duration-300 hover:text-brand-primary has-checked:text-brand-dark has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-current">
+                <input class="sr-only" type="radio" name="sl-sor-month" value={index} checked={index === defaultMonth} />
+                <span>{month.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p class="mt-2.5 mb-0 flex items-baseline justify-between gap-6 text-base min-[72rem]:mt-4">
+          <span>{t('solis.dayTotal')}</span>
+          <span class="font-heading text-xl leading-tight font-bold"><span data-sor-daily></span> kWh</span>
+        </p>
+      </div>
+
+      <dl class="m-0 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-x-5 gap-y-2.5 min-[72rem]:grid-cols-2 min-[72rem]:gap-x-6 min-[72rem]:gap-y-5">
+        <div class="row-span-2 min-[72rem]:col-span-2 min-[72rem]:row-span-1">
+          <dt class="flex items-center gap-2.5 text-base"><span class="size-3.5 bg-brand-primary" aria-hidden="true"></span>{data.results.production}</dt>
+          <dd class="sl-sor__big m-0 font-heading font-bold"><span data-sor-prod></span> <span class="sl-sor__unit">kW</span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="flex items-start gap-2.5 pt-1.5 text-base leading-snug"><span class="sl-sor__use mt-1 size-3.5" aria-hidden="true"></span>{data.results.household}</dt>
+          <dd class="m-0 mt-1 font-heading text-3xl leading-none font-bold"><span data-sor-use></span> kW</dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="pt-1.5 text-base leading-snug" data-sor-surplus-label>{data.results.surplus}</dt>
+          <dd class="m-0 mt-1 font-heading text-3xl leading-none font-bold"><span data-sor-surplus></span> kW</dd>
+        </div>
+      </dl>
+      <p class="m-0 hidden text-sm leading-snug text-pretty min-[88rem]:-mt-3 min-[88rem]:block">{data.note}</p>
+    </div>
+  </div>
+
+  <div class="sl-sor__spacer min-[72rem]:hidden" aria-hidden="true"></div>
+
+  <div class="sl-sor__chart relative mt-auto text-brand-dark has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 has-focus-visible:outline-brand-dark" data-sor-chart>
+    <div class="sl-sor__bars grid items-end" aria-hidden="true">
+      {hours.map(() => (
+        <span class="relative h-full" data-sor-bar>
+          <span class="sl-sor__use absolute inset-x-0 bottom-0 h-full origin-bottom" data-sor-bar-use></span>
+          <span class="sl-sor__bar absolute inset-x-0 bottom-0 h-full origin-bottom" data-sor-bar-prod></span>
+        </span>
+      ))}
+    </div>
+    <p class="sl-sor__edge sl-sor__edge--rise" data-sor-rise-pos><span data-sor-sunrise></span> <span class="hidden sm:inline">{t('solis.sunrise')}</span></p>
+    <p class="sl-sor__edge sl-sor__edge--set" data-sor-set-pos><span data-sor-sunset></span> <span class="hidden sm:inline">{t('solis.sunset')}</span></p>
+    <div class="sl-sor__now pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-0.5 bg-brand-dark group-data-[tone=dark]/sor:bg-brand-light" aria-hidden="true" data-sor-now>
+      <span class="absolute bottom-full bg-brand-dark px-3 py-1.5 font-heading text-xl leading-none font-bold text-brand-primary group-data-[tone=dark]/sor:bg-brand-light group-data-[tone=dark]/sor:text-brand-dark" data-sor-clock></span>
+    </div>
+    <div class="grid h-10 grid-cols-8 items-center bg-brand-primary font-heading text-sm font-semibold min-[72rem]:grid-cols-[repeat(24,minmax(0,1fr))]" aria-hidden="true">
+      {hours.map((hour) => <span class:list={['pl-1.5', hour % 3 !== 0 && 'hidden min-[72rem]:block']}>{hour}:00</span>)}
+    </div>
+    <label class="absolute inset-0 z-20">
+      <span class="sr-only">{data.controls.timeOfDay}</span>
+      <input class="sl-sor__range" type="range" min="0" max="24" step="0.25" value={defaultHour} data-sor-hour />
+    </label>
+  </div>
+</section>
+<p class="sl-gutter m-0 bg-brand-primary pt-2 pb-6 text-sm leading-snug text-brand-dark min-[88rem]:hidden">{data.note}</p>
+
+<script>
+  type Month = { name: string; dailyKwh: number; sunrise: string; sunset: string };
+  type Rgb = [number, number, number];
+  type Config = {
+    months: Month[];
+    profile: number[];
+    locale: string;
+    tops: Record<string, Rgb>;
+    labels: { production: string; household: string; surplus: string; fromGrid: string };
+  };
+  type Day = { rise: number; set: number; daily: number; winter: number };
+  type Blend = { from: string; to: string; k: number };
+
+  const toHours = (value: string) => {
+    const [h, m] = value.split(':').map(Number);
+    return h + m / 60;
+  };
+  const clock = (hours: number) => {
+    const minutes = Math.round(hours * 60) % 1440;
+    return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+  };
+  const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+  const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+
+  const production = ({ rise, set, daily }: Day, hour: number) => {
+    if (hour <= rise || hour >= set) return 0;
+    const span = set - rise;
+    return ((2 * daily) / span) * Math.sin((Math.PI * (hour - rise)) / span) ** 2;
+  };
+
+  const usage = (profile: number[], hour: number) => {
+    const base = Math.floor(hour) % 24;
+    return mix(profile[base], profile[(base + 1) % 24], hour - Math.floor(hour));
+  };
+
+  // Which two photos are on screen at a given hour. The keys move with sunrise and sunset, so a December
+  // evening starts at 16:00 and a June one after 20:00.
+  const blendAt = (keys: [number, string][], hour: number): Blend => {
+    if (hour <= keys[0][0]) return { from: keys[0][1], to: keys[0][1], k: 0 };
+    for (let i = 0; i < keys.length - 1; i += 1) {
+      const [a, from] = keys[i];
+      const [b, to] = keys[i + 1];
+      if (hour <= b) return from === to ? { from, to, k: 0 } : { from, to, k: (hour - a) / (b - a) };
+    }
+    const last = keys[keys.length - 1][1];
+    return { from: last, to: last, k: 0 };
+  };
+  const summerKeys = ({ rise, set }: Day): [number, string][] => [
+    [rise - 0.9, 'night'], [rise + 0.2, 'dawn'], [rise + 0.8, 'dawn'], [rise + 3.2, 'noon'],
+    [set - 3.6, 'noon'], [set - 1.3, 'gold'], [set - 0.8, 'gold'], [set + 0.2, 'dusk'], [set + 0.4, 'dusk'], [set + 1.4, 'night'],
+  ];
+  const winterKeys = ({ rise, set }: Day): [number, string][] => [
+    [rise - 0.9, 'winter-night'], [rise + 0.2, 'winter-dusk'], [rise + 2, 'winter-day'],
+    [set - 2, 'winter-day'], [set - 0.1, 'winter-dusk'], [set + 0.2, 'winter-dusk'], [set + 1.2, 'winter-night'],
+  ];
+  const darkStates = new Set(['night', 'dusk', 'winter-night']);
+
+  function initSunOverRoof(root: HTMLElement, signal: AbortSignal) {
+    const config = JSON.parse(root.dataset.config ?? '{}') as Config;
+    const fmt = new Intl.NumberFormat(config.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const q = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-sor-${name}]`)!;
+    const input = q<HTMLInputElement>('hour');
+    const monthRow = q('months');
+    const chart = q('chart');
+    const photo = q('photo');
+    const sun = q('sun');
+    const now = q('now');
+    const clockTag = q('clock');
+    const seasons = [...root.querySelectorAll<HTMLElement>('[data-sor-season]')];
+    const images = [...root.querySelectorAll<HTMLImageElement>('img[data-state]')];
+    const bars = [...root.querySelectorAll<HTMLElement>('[data-sor-bar]')].map((bar) => ({
+      bar,
+      use: bar.querySelector<HTMLElement>('[data-sor-bar-use]')!,
+      prod: bar.querySelector<HTMLElement>('[data-sor-bar-prod]')!,
+    }));
+    // Phones have text right above the roof, so the arc stays lower there.
+    const compact = window.matchMedia('(width < 72rem)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const peak = Math.max(...config.months.map((m) => (2 * m.dailyKwh) / (toHours(m.sunset) - toHours(m.sunrise))));
+
+    const monthIndex = () => Number(monthRow.querySelector<HTMLInputElement>('input:checked')?.value ?? 5);
+    const dayOf = (index: number): Day => {
+      const month = config.months[index];
+      return { rise: toHours(month.sunrise), set: toHours(month.sunset), daily: month.dailyKwh, winter: index === 11 || index < 2 ? 1 : 0 };
+    };
+    let day = dayOf(monthIndex());
+    let hour = Number(input.value);
+    let frame = 0;
+    let near = false;
+
+    // Each hour is fetched the first time it is needed. Until it arrives the last loaded photo stays on screen.
+    const byState = new Map(images.map((img) => [img.dataset.state!, img]));
+    const isReady = (state: string) => {
+      const img = byState.get(state)!;
+      if (!img.srcset) {
+        if (!near) return false;
+        img.loading = 'eager';
+        img.addEventListener('load', () => render(), { once: true });
+        img.srcset = img.dataset.srcset!;
+      }
+      return img.complete && img.naturalWidth > 0;
+    };
+    images.filter((img) => img.srcset && !img.complete).forEach((img) => img.addEventListener('load', () => render(), { once: true }));
+    const shown: (string | null)[] = [null, null];
+    const settle = (wanted: Blend, season: number): Blend => {
+      const fromReady = isReady(wanted.from);
+      const toReady = wanted.k > 0 && isReady(wanted.to);
+      const blend = fromReady && (toReady || wanted.k === 0) ? wanted
+        : fromReady ? { from: wanted.from, to: wanted.from, k: 0 }
+        : toReady ? { from: wanted.to, to: wanted.to, k: 0 }
+        : { from: shown[season] ?? wanted.from, to: shown[season] ?? wanted.from, k: 0 };
+      if (fromReady || toReady) shown[season] = blend.k > 0.5 ? blend.to : blend.from;
+      return blend;
+    };
+
+    const showSeason = (group: HTMLElement, blend: Blend) => {
+      group.querySelectorAll<HTMLElement>('img').forEach((img) => {
+        const { state } = img.dataset;
+        img.style.opacity = state === blend.from ? '1' : state === blend.to ? String(blend.k) : '0';
+        img.style.zIndex = state === blend.to && blend.k > 0 ? '2' : state === blend.from ? '1' : '0';
+      });
+    };
+
+    const render = () => {
+      const { rise, set, winter } = day;
+      const prod = production(day, hour);
+      const use = usage(config.profile, hour);
+      // From the rounded figures, so the three numbers on screen always add up.
+      const surplus = (Math.round(prod * 10) - Math.round(use * 10)) / 10;
+      const wanted = [blendAt(summerKeys(day), hour), blendAt(winterKeys(day), hour)];
+      const blends = wanted.map((blend, season) => ((season ? winter > 0 : winter < 1) ? settle(blend, season) : blend));
+      const snow = winter > 0 && (shown[1] || !shown[0]) ? winter : 0;
+      const weights = [1 - snow, snow];
+      seasons[0].style.opacity = snow === 1 ? '0' : '1';
+      seasons[1].style.opacity = String(snow);
+      const sky = [0, 0, 0];
+      let darkness = 0;
+      blends.forEach((blend, i) => {
+        showSeason(seasons[i], blend);
+        config.tops[blend.from].forEach((value, channel) => {
+          sky[channel] += weights[i] * mix(value, config.tops[blend.to][channel], blend.k);
+        });
+        darkness += weights[i] * ((darkStates.has(blend.from) ? 1 - blend.k : 0) + (darkStates.has(blend.to) ? blend.k : 0));
+      });
+      root.style.setProperty('--sky', `rgb(${sky.map(Math.round).join(' ')})`);
+      root.dataset.tone = darkness > 0.45 ? 'dark' : 'light';
+
+      // The sun stands exactly above the selected hour, so the arc and the bars share one time axis.
+      const progress = (hour - rise) / (set - rise);
+      const chartBox = chart.getBoundingClientRect();
+      const photoBox = photo.getBoundingClientRect();
+      const height = clamp((set - rise) / 15.75, 0.45, 1) * (compact.matches ? 36 : 62);
+      // The photo is mirrored, so positions inside it are measured from its right edge.
+      sun.style.left = `${100 - ((chartBox.left - photoBox.left + (hour / 24) * chartBox.width) / photoBox.width) * 100}%`;
+      sun.style.top = `${73 - Math.sin(Math.PI * clamp(progress, -0.08, 1.08)) * height}%`;
+      sun.style.opacity = progress > -0.06 && progress < 1.06 ? '1' : '0';
+      sun.style.setProperty('--low', String(1 - Math.sin(Math.PI * clamp(progress, 0, 1))));
+
+      const x = (hour / 24) * chartBox.width;
+      now.style.transform = `translateX(${clamp(x - 1, 0, chartBox.width - 2)}px)`;
+      clockTag.textContent = clock(hour);
+      const half = clockTag.offsetWidth / 2;
+      clockTag.style.transform = `translateX(${clamp(-half, -x, chartBox.width - x - half * 2)}px)`;
+
+      bars.forEach(({ bar, use: useBar, prod: prodBar }, index) => {
+        useBar.style.transform = `scaleY(${usage(config.profile, index + 0.5) / peak})`;
+        prodBar.style.transform = `scaleY(${production(day, index + 0.5) / peak})`;
+        bar.toggleAttribute('data-now', index === Math.min(23, Math.floor(hour)));
+      });
+      q('rise-pos').style.right = `${100 - (rise / 24) * 100}%`;
+      q('set-pos').style.left = `${(set / 24) * 100}%`;
+
+      q('prod').textContent = fmt.format(prod);
+      q('use').textContent = fmt.format(use);
+      q('surplus').textContent = `${surplus >= 0 ? '+' : '−'}${fmt.format(Math.abs(surplus))}`;
+      const surplusLabel = surplus >= 0 ? config.labels.surplus : config.labels.fromGrid;
+      q('surplus-label').textContent = surplusLabel;
+      q('daily').textContent = fmt.format(day.daily);
+      input.setAttribute(
+        'aria-valuetext',
+        `${clock(hour)}, ${config.labels.production} ${fmt.format(prod)} kW, ${config.labels.household} ${fmt.format(use)} kW, ${surplusLabel} ${fmt.format(Math.abs(surplus))} kW`,
+      );
+    };
+
+    const tween = (duration: number, step: (k: number) => void) => {
+      cancelAnimationFrame(frame);
+      if (reduced.matches) {
+        step(1);
+        render();
+        return;
+      }
+      const start = performance.now();
+      const tick = (time: number) => {
+        const linear = clamp((time - start) / duration, 0, 1);
+        step(1 - (1 - linear) ** 3);
+        render();
+        if (linear < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const setMonth = () => {
+      const index = monthIndex();
+      const month = config.months[index];
+      monthRow.style.setProperty('--pick', String(index));
+      q('sunrise').textContent = month.sunrise;
+      q('sunset').textContent = month.sunset;
+      const from = { ...day };
+      const to = dayOf(index);
+      const fromHour = hour;
+      // The entry sweep may still be running, so the hour always ends on the slider value.
+      const toHour = Number(input.value);
+      tween(700, (k) => {
+        day = { rise: mix(from.rise, to.rise, k), set: mix(from.set, to.set, k), daily: mix(from.daily, to.daily, k), winter: mix(from.winter, to.winter, k) };
+        hour = mix(fromHour, toHour, k);
+      });
+    };
+
+    input.addEventListener('input', () => {
+      cancelAnimationFrame(frame);
+      day = dayOf(monthIndex());
+      hour = Number(input.value);
+      render();
+    });
+    monthRow.addEventListener('change', setMonth);
+    window.addEventListener('resize', render, { signal });
+
+    // Nothing is fetched before the section is close, and then only the hours on the way to the current one.
+    const load = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      load.disconnect();
+      near = true;
+      render();
+    }, { rootMargin: '900px 0px' });
+    load.observe(root);
+
+    // One sweep from sunrise to the default hour when the section first shows, so it is clear what the bars control.
+    const sweep = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      sweep.disconnect();
+      const target = Number(input.value);
+      if (reduced.matches || target !== Number(input.defaultValue)) return;
+      tween(2200, (k) => { hour = mix(day.rise + 0.4, target, k); });
+    }, { threshold: 0.55 });
+    sweep.observe(root);
+
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(frame);
+      load.disconnect();
+      sweep.disconnect();
+    });
+
+    // A reload can restore a different month or hour, so the first paint reads the controls.
+    day = dayOf(monthIndex());
+    monthRow.style.setProperty('--pick', String(monthIndex()));
+    q('sunrise').textContent = config.months[monthIndex()].sunrise;
+    q('sunset').textContent = config.months[monthIndex()].sunset;
+    render();
+  }
+
+  let lifetime = new AbortController();
+  document.addEventListener('astro:page-load', () => {
+    lifetime.abort();
+    lifetime = new AbortController();
+    document.querySelectorAll<HTMLElement>('[data-sl-sor]').forEach((root) => initSunOverRoof(root, lifetime.signal));
+  });
+</script>
+
+<style>
+  .sl-sor {
+    --bars: clamp(5rem, 15vw, 11rem);
+    --base: 2.5rem;
+    background: var(--sky, rgb(56 135 223));
+  }
+
+  /* On phones the frame is cropped to the house and the sky above continues as the section colour. */
+  .sl-sor__photo {
+    width: 174.5vw;
+    aspect-ratio: 3 / 2;
+    left: -10.9vw;
+    bottom: calc(var(--base) - 0.5rem);
+    /* Mirrored against the hero: the low sun then lights the house from the side of the evening hours. */
+    transform: scaleX(-1);
+  }
+
+  .sl-sor__title {
+    font-size: clamp(2.5rem, 1rem + 3.9vw, 5rem);
+  }
+
+  .sl-sor__photo img {
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+
+  .sl-sor__spacer {
+    height: 62vw;
+  }
+
+  .sl-sor__sun {
+    width: clamp(3.5rem, 5.4vw, 5.5rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: color-mix(in oklab, var(--color-brand-primary) calc(var(--low, 0) * 14% + 10%), white);
+    box-shadow:
+      0 0 3rem 1rem color-mix(in oklab, var(--color-brand-primary) 70%, transparent),
+      0 0 12rem 5rem color-mix(in oklab, var(--color-brand-primary) 45%, transparent);
+  }
+
+  .sl-sor__pick {
+    --cols: 12;
+    width: calc(100% / var(--cols));
+    height: 3rem;
+    transform: translate(calc(mod(var(--pick, 5), var(--cols)) * 100%), calc(round(down, var(--pick, 5) / var(--cols), 1) * 100%));
+    transition: transform 0.5s var(--sl-ease);
+  }
+
+  .sl-sor__big {
+    font-size: clamp(3.75rem, 2.6rem + 5vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .sl-sor__unit {
+    font-size: 0.4em;
+    letter-spacing: -0.02em;
+  }
+
+  .sl-sor__use {
+    background: color-mix(in oklab, var(--color-brand-light) 62%, transparent);
+  }
+
+  .sl-sor__bars {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    height: var(--bars);
+  }
+
+  .sl-sor__bar {
+    background: var(--color-brand-primary);
+  }
+
+  [data-now] .sl-sor__bar {
+    background: color-mix(in oklab, var(--color-brand-primary) 35%, white);
+  }
+
+  .sl-sor__edge {
+    position: absolute;
+    z-index: 11;
+    bottom: var(--base);
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    background: var(--color-brand-dark);
+    color: var(--color-brand-light);
+    font: 600 1rem/1 var(--sl-font-display);
+    white-space: nowrap;
+  }
+
+  .sl-sor__range {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  /* A 1px thumb keeps the pointer and the hour line together along the whole width. */
+  .sl-sor__range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+  }
+
+  @media (min-width: 72rem) {
+    .sl-sor__pick {
+      --cols: 6;
+    }
+
+    .sl-sor__photo {
+      width: max(100%, 71rem);
+      left: 0;
+      bottom: 0;
+    }
+
+    .sl-sor__photo img {
+      mask-image: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-sor__pick {
+      transition: none;
+    }
+  }
+</style>

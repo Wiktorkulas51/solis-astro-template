@@ -1,0 +1,24 @@
+{
+  "title": "What our clients say.",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 128 reviews"
+  },
+  "items": [
+    {
+      "quote": "The advisor showed me the bill for the first year with and without panels. The numbers were lower than I hoped, and that is why I trusted them.",
+      "author": "Tomasz K.",
+      "role": "Solar panels, Świdnik"
+    },
+    {
+      "quote": "I was afraid of the paperwork for the subsidy. They filled in the forms, I signed in three places, and the grant came in the spring.",
+      "author": "Marta W.",
+      "role": "Heat pump, Puławy"
+    },
+    {
+      "quote": "The battery did not make the power bill disappear, and they told me that before I bought it. In the evening I now use my own power most of the time.",
+      "author": "Piotr S.",
+      "role": "Panels and battery, Lubartów"
+    }
+  ]
+}

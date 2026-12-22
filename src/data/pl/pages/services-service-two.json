@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Pompy ciepła pod Lublinem",
+    "description": "Pompy ciepła powietrze-woda dla domów pod Lublinem: dobór mocy, czas montażu, kwoty dotacji i zwrot w przybliżonych danych."
+  },
+  "label": "Pompy ciepła",
+  "heroImage": {
+    "src": "/images/demo/solution-heat-pump.webp",
+    "alt": "Jednostka pompy ciepła przy domu jednorodzinnym pod Lublinem",
+    "note": "Instalacja 9 kW"
+  },
+  "tagline": "Usługi, pompy ciepła",
+  "title": "Ogrzewanie bez kotła, z dotacją pokazaną na początku.",
+  "lead": "Dobieramy pompę do strat ciepła Twojego domu, a nie do starego kotła. Wycena pokazuje kroki dotacji, zanim podejmiesz decyzję.",
+  "sections": [
+    {
+      "heading": "Jak dobieramy pompę",
+      "body": "Sprawdzamy ściany, okna i poddasze oraz ciepło, które dom traci w najzimniejszy dzień. Za duża pompa kosztuje więcej i szybciej się zużywa, więc dobieramy ją do realnej potrzeby."
+    },
+    {
+      "heading": "Montaż",
+      "body": "Jednostka wewnętrzna zastępuje kocioł, zewnętrzna stoi na ścianie lub na podstawie, a zasobnik ciepłej wody zostaje podłączony. Montaż zajmuje dwa do trzech dni, a krzywą grzania ustawiamy razem z Tobą."
+    },
+    {
+      "heading": "Koszty eksploatacji",
+      "body": "Pompa ciepła zużywa około jednej jednostki prądu na trzy lub cztery jednostki ciepła. Pokazujemy koszt eksploatacji obok obecnego rachunku za ogrzewanie, żebyś mógł porównać liczby."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Koszt, czas, dotacja i zwrot",
+    "headers": {
+      "size": "Moc grzewcza",
+      "cost": "Orientacyjny koszt",
+      "duration": "Montaż",
+      "subsidy": "Dotacja",
+      "payback": "Zwrot"
+    },
+    "rows": [
+      { "size": "6 kW", "cost": "ok. 45 000 zł", "duration": "2 dni", "subsidy": "ok. 14 000 zł", "payback": "ok. 9 lat" },
+      { "size": "9 kW", "cost": "ok. 52 000 zł", "duration": "2 do 3 dni", "subsidy": "ok. 14 000 zł", "payback": "ok. 9 lat" },
+      { "size": "12 kW", "cost": "ok. 60 000 zł", "duration": "3 dni", "subsidy": "ok. 14 000 zł", "payback": "ok. 10 lat" }
+    ],
+    "included": {
+      "title": "Co obejmuje",
+      "items": [
+        "Szacunek strat ciepła domu",
+        "Jednostkę zewnętrzną i wewnętrzną, rury i sterowanie",
+        "Podłączenie zasobnika ciepłej wody i regulację systemu",
+        "Formalności dotacyjne i protokół uruchomienia"
+      ]
+    },
+    "faq": {
+      "title": "Pytania o pompy ciepła",
+      "items": [
+        {
+          "question": "Czy pompa ciepła działa w domu ze starymi grzejnikami?",
+          "answer": "Często tak, przy niższej temperaturze wody i w niektórych pokojach z większymi grzejnikami. Grzejniki sprawdzamy podczas audytu i mówimy, które trzeba wymienić."
+        },
+        {
+          "question": "Jak głośna jest jednostka zewnętrzna?",
+          "answer": "Z normalnej odległości od okna sąsiada jest mniej więcej tak głośna jak lodówka. Ustawiamy ją z dala od sypialni i sprawdzamy poziom hałasu w projekcie."
+        },
+        {
+          "question": "Czy pompa ciepła wymaga serwisu?",
+          "answer": "Tak, raz w roku. Serwis sprawdza obieg czynnika, filtry i sterowanie, a pierwszy przegląd jest wliczony w ofertę."
+        }
+      ]
+    },
+    "note": "Koszty, kwoty dotacji i czasy zwrotu są orientacyjne."
+  }
+}

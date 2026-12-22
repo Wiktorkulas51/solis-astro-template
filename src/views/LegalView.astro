@@ -1,0 +1,94 @@
+---
+// A legal document reads like an article. The side menu switches between the documents, and the company details
+// come from company.json.
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/solis/PageHeader.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath, type RouteId } from '@/i18n/routes';
+import { fillCompanyPlaceholders, legalBodyToHtml } from '@utils/legal-body-to-html';
+import { SITE_URL } from '../../site.config.mjs';
+
+interface Props {
+  page: 'privacyPage' | 'termsPage' | 'cookiesPage';
+}
+
+const routeByPage: Record<Props['page'], RouteId> = {
+  privacyPage: 'privacy-policy',
+  termsPage: 'terms',
+  cookiesPage: 'cookies',
+};
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const page = content[Astro.props.page];
+const { company, legal, footer } = content;
+const currentHref = routePath(routeByPage[Astro.props.page], locale);
+const fill = (text: string) => fillCompanyPlaceholders(text, company, new URL(SITE_URL).host);
+const html = legalBodyToHtml(fill(page.body));
+---
+
+<Layout title={fill(page.seo.title)} description={fill(page.seo.description)}>
+  <PageHeader title={page.title} label={page.label} lead={fill(page.lead)} ground="sky" />
+  <div class="sl-gutter grid gap-x-16 gap-y-10 bg-brand-light pt-10 pb-20 text-brand-dark lg:grid-cols-[16rem_minmax(0,1fr)] lg:pt-16 lg:pb-28">
+    <nav class="lg:sticky lg:top-24 lg:self-start" aria-label={footer.aria.legalDocs}>
+      <ul class="m-0 list-none p-0">
+        {footer.legal.map((link) => (
+          <li>
+            <a class="block border-l-4 border-brand-dark/15 px-4 py-2.5 text-base no-underline transition-colors duration-300 hover:border-brand-dark aria-[current]:border-brand-primary aria-[current]:font-semibold" href={link.href} aria-current={link.href === currentHref ? 'page' : undefined}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <article class="max-w-[46rem]">
+      <p class="m-0 text-base">{legal.updatedLabel} {page.lastUpdated}</p>
+      <div class="legal-body" set:html={html} />
+      <p class="mt-14 mb-0 border-t-2 border-brand-dark pt-6 text-lg leading-relaxed">
+        <strong class="block font-heading text-2xl font-bold tracking-tight">{legal.legalFaqTitle}</strong>
+        {legal.legalFaqText} <a class="sl-link" href={legal.legalContactHref}>{legal.legalContactCta}</a>
+      </p>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .legal-body :global(section) {
+    padding-top: 2.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .legal-body :global(h2) {
+    margin: 0 0 0.75rem;
+    font: 700 clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem) / 1.15 var(--sl-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .legal-body :global(:is(p, li)) {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .legal-body :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .legal-body > :global(p:first-child) {
+    margin-top: 1.75rem;
+  }
+
+  .legal-body :global(ul) {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    list-style: square;
+  }
+
+  .legal-body :global(li::marker) {
+    color: var(--color-brand-accent);
+  }
+
+  .legal-body :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

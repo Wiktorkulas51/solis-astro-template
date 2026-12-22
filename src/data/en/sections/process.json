@@ -1,0 +1,18 @@
+{
+  "title": "From the first call to the grid connection.",
+  "description": "Three steps, one advisor and a price you know before the work starts.",
+  "steps": [
+    {
+      "title": "Free audit",
+      "description": "We look at your roof, your bills and how you heat the house. It takes one visit of about an hour."
+    },
+    {
+      "title": "Clear quote",
+      "description": "Within three days you get the system size, the price, the subsidy steps and the payback in numbers."
+    },
+    {
+      "title": "Installation and paperwork",
+      "description": "We install in one to two days and handle the grid operator and the subsidy paperwork until the end."
+    }
+  ]
+}

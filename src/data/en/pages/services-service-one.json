@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Solar panels in Lublin",
+    "description": "Solar panels for houses near Lublin: sizing, installation time, cost, subsidy amounts and payback in approximate figures."
+  },
+  "label": "Solar panels",
+  "heroImage": {
+    "src": "/images/demo/solution-photovoltaics.webp",
+    "alt": "Solar panels on a pitched roof of a house near Lublin",
+    "note": "Installation, 6.4 kWp"
+  },
+  "tagline": "Services, solar panels",
+  "title": "Solar panels sized to your roof and your bill.",
+  "lead": "We check the roof direction, shading and your yearly use, then propose a system that covers most of your daytime consumption.",
+  "sections": [
+    {
+      "heading": "How we size the system",
+      "body": "We measure the roof, check the shading and compare your yearly use with the production estimate. The system is sized to what your house really uses, not to the largest roof we can fill."
+    },
+    {
+      "heading": "Installation",
+      "body": "A typical home system is installed in one to two days. We mount the panels, the inverter and the monitoring, and we test everything with you before we leave."
+    },
+    {
+      "heading": "Settlement and payback",
+      "body": "We handle the grid connection and the paperwork. Under net-billing, a battery often improves the payback, and we show both options in the quote."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Cost, time, subsidy and payback",
+    "headers": {
+      "size": "System size",
+      "cost": "Approximate cost",
+      "duration": "Installation",
+      "subsidy": "Subsidy",
+      "payback": "Payback"
+    },
+    "rows": [
+      { "size": "4 kWp", "cost": "about 24,000 PLN", "duration": "1 day", "subsidy": "about 5,000 PLN", "payback": "about 6 years" },
+      { "size": "6.4 kWp", "cost": "about 32,000 PLN", "duration": "1 to 2 days", "subsidy": "about 5,000 PLN", "payback": "about 7 years" },
+      { "size": "8 kWp", "cost": "about 38,000 PLN", "duration": "2 days", "subsidy": "about 5,000 PLN", "payback": "about 8 years" }
+    ],
+    "included": {
+      "title": "What is included",
+      "items": [
+        "Roof survey and production estimate",
+        "Panels, inverter and mounting system",
+        "Grid connection paperwork and the grid operator contact",
+        "Monitoring app and a service visit in the second year"
+      ]
+    },
+    "faq": {
+      "title": "Questions about solar panels",
+      "items": [
+        {
+          "question": "Does the roof need to face south?",
+          "answer": "Not always. East and west roofs produce well too, and a slightly lower yield is often offset by a better match with your evening use."
+        },
+        {
+          "question": "How much roof area do I need?",
+          "answer": "A 6.4 kWp system needs about 28 to 32 square metres of roof, depending on the panel model. We check the area during the audit."
+        },
+        {
+          "question": "What happens to the panels at the end of their life?",
+          "answer": "Panels are collected and recycled under the take-back rules. We explain the process in the quote and remove the old system when you need it replaced."
+        }
+      ]
+    },
+    "note": "Costs, subsidy amounts and payback times are approximate."
+  }
+}

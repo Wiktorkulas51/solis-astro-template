@@ -1,0 +1,84 @@
+---
+// Three solutions as three photo bars standing on one line, tallest first. The heading fills the space
+// left above the shorter ones. The yellow ground continues from the production bars of the section above.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  showHead?: boolean;
+}
+
+const { showHead = true } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { solutions } = getContent(locale);
+const heights = ['lg:h-[clamp(41rem,54vw,56rem)]', 'lg:h-[clamp(17rem,26vw,28rem)]', 'lg:h-[clamp(13rem,18vw,19rem)]'];
+const focus = ['object-[60%_100%]', 'object-[70%_100%]', 'object-[62%_50%]'];
+const Title = showHead ? 'h3' : 'h2';
+---
+
+<section class="sl-sol relative bg-brand-primary pb-12 text-brand-dark lg:pb-16" aria-labelledby={showHead ? 'sl-sol-title' : undefined} aria-label={showHead ? undefined : solutions.title}>
+  {showHead && (
+    <div class="sl-sol__head sl-gutter pt-16 pb-12 lg:absolute lg:top-0 lg:right-0 lg:pt-24 lg:pb-0 lg:pl-10">
+      <h2 id="sl-sol-title" class="sl-title max-w-[11em]">{solutions.title}</h2>
+      <p class="mt-5 mb-0 max-w-[34rem] text-lg leading-relaxed text-pretty">{solutions.description}</p>
+    </div>
+  )}
+
+  <ol class="sl-sol__list m-0 grid list-none gap-y-14 p-0 lg:items-end">
+    {solutions.items.map((item, index) => (
+      <li class="sl-sol__item group relative grid content-start lg:row-span-5 lg:grid-rows-subgrid">
+        <div class:list={['h-[88vw] max-h-[34rem] overflow-hidden lg:max-h-none lg:self-end', heights[index]]}>
+          <img
+            class:list={['h-full w-full object-cover transition-transform duration-[1200ms] ease-[var(--sl-ease)] group-hover:scale-[1.035] motion-reduce:transform-none', focus[index]]}
+            src={item.image.src}
+            alt={item.image.alt}
+            width="1122"
+            height="1402"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <Title class="m-0 px-[var(--sl-gutter)] pt-7 font-heading text-3xl leading-none font-bold tracking-tight text-balance lg:pr-8 lg:pl-[var(--pl)] xl:text-4xl">
+          <a class="no-underline after:absolute after:inset-0" href={item.href}>{item.title}</a>
+        </Title>
+        <p class="m-0 max-w-[34rem] px-[var(--sl-gutter)] pt-4 text-base leading-relaxed text-pretty lg:pr-10 lg:pl-[var(--pl)]">{item.description}</p>
+        <dl class="m-0 px-[var(--sl-gutter)] pt-7 lg:pr-10 lg:pl-[var(--pl)]">
+          {item.facts.map((fact) => (
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 border-t border-brand-dark/25 py-3">
+              <dt class="text-base">{fact.label}</dt>
+              <dd class="m-0 font-heading text-2xl leading-tight font-bold tracking-tight whitespace-nowrap">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="m-0 px-[var(--sl-gutter)] pt-4 lg:pl-[var(--pl)]"><span class="sl-link sl-link--group" aria-hidden="true">{t('solis.moreAbout')} {item.title.toLowerCase()}</span></p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  @media (min-width: 64rem) {
+    .sl-sol {
+      --cols: 41% 32% 27%;
+    }
+
+    .sl-sol__list {
+      grid-template-columns: var(--cols);
+      row-gap: 0;
+    }
+
+    .sl-sol__head {
+      left: 41%;
+    }
+
+    .sl-sol__item {
+      --pl: 2.5rem;
+    }
+
+    .sl-sol__item:first-child {
+      --pl: var(--sl-gutter);
+    }
+  }
+</style>

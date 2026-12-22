@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Services",
+    "description": "Solar panels, heat pumps and home batteries for houses near Lublin. Costs, installation time, subsidy amounts and payback in approximate figures."
+  },
+  "label": "Services",
+  "heroImage": {
+    "src": "/images/demo/solution-photovoltaics.webp",
+    "alt": "Solar panels on a house roof near Lublin"
+  },
+  "tagline": "Services",
+  "title": "Three ways to cut what you pay for energy.",
+  "lead": "Pick one service or combine them. Every service starts with a free audit and ends with a clear quote and paperwork handled for you.",
+  "sections": [
+    {
+      "heading": "Solar panels",
+      "body": "Panels on the roof, sized to your yearly use, with the grid paperwork and a 25-year panel warranty."
+    },
+    {
+      "heading": "Heat pumps",
+      "body": "A heat pump that replaces the boiler, with the subsidy steps shown in the quote before you commit."
+    },
+    {
+      "heading": "Home batteries",
+      "body": "A battery that stores the daytime surplus, so you use more of your own power in the evening."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  }
+}

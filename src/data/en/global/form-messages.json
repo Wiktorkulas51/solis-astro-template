@@ -1,0 +1,81 @@
+{
+  "submitLabel": "Book my free audit",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment while the form is submitted.",
+  "successTitle": "Request received",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. An advisor will call you within one working day to agree on the audit date.",
+  "errorMessage": "Something went wrong. Please try again later.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form you accept the privacy policy. We use your data only to prepare the audit.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Free energy audit",
+  "intro": "Share your average bill and how you heat the house. We reply within one working day and agree on a visit.",
+  "endpoint": "",
+  "demoMessage": "Thank you for your message. The form has no recipient connected yet, so nothing was sent.",
+  "serviceField": {
+    "name": "service",
+    "label": "Interested in",
+    "placeholder": "Choose a service",
+    "otherOption": "Not sure yet"
+  },
+  "heatingField": {
+    "name": "heating",
+    "label": "How do you heat the house?",
+    "placeholder": "Choose an option",
+    "options": ["Gas boiler", "Coal or wood boiler", "Electric heating", "Heat pump already installed", "Other"]
+  },
+  "rodoConsent": "I consent to processing my data to prepare the audit, as described in our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Nowak",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna@example.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "city",
+      "label": "Town or village",
+      "type": "text",
+      "required": true,
+      "placeholder": "Świdnik"
+    },
+    {
+      "name": "monthlyBill",
+      "label": "Electricity bill (PLN/month)",
+      "type": "number",
+      "required": true,
+      "placeholder": "350"
+    },
+    {
+      "name": "message",
+      "label": "Anything else we should know",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Roof direction, age of the house, plans for an electric car.",
+      "rows": 4
+    }
+  ]
+}

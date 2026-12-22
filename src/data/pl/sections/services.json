@@ -1,0 +1,40 @@
+{
+  "title": "Trzy sposoby, by płacić mniej za energię.",
+  "description": "Panele, pompa ciepła albo magazyn, albo wszystko razem. Każda usługa zaczyna się od bezpłatnego audytu i stałej wyceny.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Panele fotowoltaiczne",
+      "description": "Prąd z dachu dla domu, dobrany do Twojego rocznego zużycia.",
+      "href": "/services/photovoltaics/",
+      "image": {
+        "src": "/images/demo/solution-photovoltaics.webp",
+        "alt": "Panele fotowoltaiczne na dachu w okolicach Lublina",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Panele na dachu."
+      }
+    },
+    {
+      "title": "Pompy ciepła",
+      "description": "Ogrzewanie i ciepła woda bez kotła, z pokazanymi krokami dotacji.",
+      "href": "/services/heat-pumps/",
+      "image": {
+        "src": "/images/demo/solution-heat-pump.webp",
+        "alt": "Pompa ciepła przy domu jednorodzinnym",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Pompa ciepła przy domu."
+      }
+    },
+    {
+      "title": "Magazyny energii",
+      "description": "Magazynuj nadwyżkę z dnia i zużywaj ją wieczorem.",
+      "href": "/services/energy-storage/",
+      "image": {
+        "src": "/images/demo/solution-energy-storage.webp",
+        "alt": "Magazyn energii w garażu",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Magazyn w garażu."
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Let the sun cut your bills.",
+  "description": "Solar panels, a heat pump and a home battery, sized to your house in Lublin. We show the numbers first and explain every subsidy step.",
+  "primaryCta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "See what your roof can give",
+    "href": "#sun-over-roof"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average from 128 reviews"
+  },
+  "highlights": [
+    { "value": "6.4 kWp", "label": "typical system size" },
+    { "value": "-78%", "label": "lower grid bill" },
+    { "value": "7 years", "label": "payback period" }
+  ],
+  "image": {
+    "src": "/images/day/hero-hours.webp",
+    "alt": "Family house near Lublin with solar panels on the roof, from dawn on the left to night on the right",
+    "placeholder": "Photo slot, 4:5. House with solar panels at golden hour."
+  },
+  "imageNote": "Installation, 6.4 kWp, Lublin area"
+}

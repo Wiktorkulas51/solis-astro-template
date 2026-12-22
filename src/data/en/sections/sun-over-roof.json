@@ -1,0 +1,29 @@
+{
+  "title": "The sun over your roof",
+  "description": "Pick a month and a time of day. The sun moves along its arc, and you see roughly how much power the panels make, how much your house uses and what is left over for a battery or the grid.",
+  "controls": {
+    "month": "Month",
+    "timeOfDay": "Time of day"
+  },
+  "results": {
+    "production": "Production",
+    "household": "Household use",
+    "surplus": "Surplus to battery or grid"
+  },
+  "note": "Values are approximate, for a 6.4 kWp system in Lublin. Real output depends on roof direction, shading and weather. Sunrise and sunset times are approximate local time.",
+  "months": [
+    { "name": "Jan", "dailyKwh": 4.0, "sunrise": "07:20", "sunset": "16:10" },
+    { "name": "Feb", "dailyKwh": 7.0, "sunrise": "06:55", "sunset": "16:50" },
+    { "name": "Mar", "dailyKwh": 12.0, "sunrise": "05:50", "sunset": "17:45" },
+    { "name": "Apr", "dailyKwh": 17.5, "sunrise": "05:20", "sunset": "18:30" },
+    { "name": "May", "dailyKwh": 24.5, "sunrise": "04:40", "sunset": "19:30" },
+    { "name": "Jun", "dailyKwh": 29.0, "sunrise": "04:20", "sunset": "20:05" },
+    { "name": "Jul", "dailyKwh": 29.5, "sunrise": "04:35", "sunset": "20:00" },
+    { "name": "Aug", "dailyKwh": 26.5, "sunrise": "05:05", "sunset": "19:20" },
+    { "name": "Sep", "dailyKwh": 19.0, "sunrise": "05:45", "sunset": "18:20" },
+    { "name": "Oct", "dailyKwh": 11.5, "sunrise": "06:20", "sunset": "17:05" },
+    { "name": "Nov", "dailyKwh": 5.5, "sunrise": "06:55", "sunset": "16:10" },
+    { "name": "Dec", "dailyKwh": 3.5, "sunrise": "07:25", "sunset": "15:55" }
+  ],
+  "householdProfile": [0.30, 0.26, 0.24, 0.24, 0.26, 0.40, 0.95, 1.60, 1.35, 0.80, 0.60, 0.55, 0.62, 0.58, 0.52, 0.55, 0.80, 1.10, 1.55, 1.95, 2.10, 1.60, 0.90, 0.50]
+}

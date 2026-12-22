@@ -1,0 +1,87 @@
+---
+// Cost, time, subsidy and payback. The last column is drawn: one cell is one year, the dark ones are spent on the
+// payback and the yellow ones after it are the owner's. On phones every row becomes a block with labels.
+interface Props {
+  detail: {
+    tableTitle: string;
+    headers: Record<string, string>;
+    rows: Record<string, string>[];
+    note?: string;
+  };
+}
+
+const { detail } = Astro.props;
+const [sizeKey, ...keys] = Object.keys(detail.headers);
+const middle = keys.filter((key) => key !== 'payback');
+const yearsOnScale = 15;
+const years = (value: string) => Math.min(yearsOnScale, Number(value.match(/\d+/)?.[0] ?? 0));
+---
+
+<section class="sl-gutter bg-brand-light pt-16 pb-16 text-brand-dark lg:pt-24 lg:pb-24" aria-labelledby="sl-table-title">
+  <h2 id="sl-table-title" class="sl-title">{detail.tableTitle}</h2>
+  <table class="sl-table mt-8 w-full border-collapse text-left lg:mt-12">
+    <thead class="max-lg:sr-only">
+      <tr>
+        {[sizeKey, ...middle, 'payback'].map((key) => <th class="pr-6 pb-3 text-base font-medium" scope="col">{detail.headers[key]}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {detail.rows.map((row) => (
+        <tr class="border-t-2 border-brand-dark last:border-b-2">
+          <th class="font-heading text-5xl leading-none font-bold tracking-tight whitespace-nowrap lg:text-[clamp(2.75rem,4vw,4.25rem)]" scope="row">{row[sizeKey]}</th>
+          {middle.map((key) => (
+            <td class="font-heading text-xl font-semibold whitespace-nowrap xl:text-2xl"><span class="font-sans text-base font-normal lg:hidden" aria-hidden="true">{detail.headers[key]}</span>{row[key]}</td>
+          ))}
+          <td class="sl-table__years">
+            <p class="m-0 flex items-baseline justify-between font-heading text-2xl font-bold lg:text-3xl"><span class="font-sans text-base font-normal lg:hidden" aria-hidden="true">{detail.headers.payback}</span>{row.payback}</p>
+            <span class="mt-2.5 grid h-8 grid-cols-[repeat(15,minmax(0,1fr))] gap-0.5 lg:h-10" aria-hidden="true">
+              {Array.from({ length: yearsOnScale }, (_, year) => <span class={year < years(row.payback) ? 'bg-brand-dark' : 'bg-brand-primary'} />)}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {detail.note && <p class="mt-5 mb-0 text-base">{detail.note}</p>}
+</section>
+
+<style>
+  .sl-table td,
+  .sl-table tbody th {
+    padding: 1.75rem 1.5rem 1.75rem 0;
+  }
+
+  .sl-table .sl-table__years {
+    width: 36%;
+    padding-right: 0;
+  }
+
+  @media (max-width: 63.99rem) {
+    .sl-table,
+    .sl-table tbody,
+    .sl-table tr {
+      display: block;
+    }
+
+    .sl-table tr {
+      padding-block: 1.5rem;
+    }
+
+    .sl-table tbody th {
+      display: block;
+      padding: 0 0 0.75rem;
+    }
+
+    .sl-table td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+    }
+
+    .sl-table .sl-table__years {
+      display: block;
+      width: 100%;
+    }
+  }
+</style>

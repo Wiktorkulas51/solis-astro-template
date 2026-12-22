@@ -1,0 +1,27 @@
+{
+  "title": "Niech słońce nad dachem obniży rachunki.",
+  "description": "Panele, pompa ciepła i magazyn energii dobrane do Twojego domu pod Lublinem. Najpierw pokazujemy liczby, a potem tłumaczymy każdy krok dotacji.",
+  "primaryCta": {
+    "label": "Bezpłatny audyt",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Zobacz, ile da Twój dach",
+    "href": "#sun-over-roof"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 128 opinii"
+  },
+  "highlights": [
+    { "value": "6,4 kWp", "label": "typowa moc instalacji" },
+    { "value": "-78%", "label": "niższy rachunek za prąd" },
+    { "value": "7 lat", "label": "okres zwrotu" }
+  ],
+  "image": {
+    "src": "/images/day/hero-hours.webp",
+    "alt": "Dom jednorodzinny pod Lublinem z panelami na dachu, od świtu po lewej do nocy po prawej",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Dom z panelami o złotej godzinie."
+  },
+  "imageNote": "Instalacja 6,4 kWp, okolice Lublina"
+}

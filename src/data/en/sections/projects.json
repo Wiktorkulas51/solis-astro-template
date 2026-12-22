@@ -1,0 +1,58 @@
+{
+  "title": "Recent work near Lublin",
+  "description": "Four projects in the Lublin area. Figures are approximate and show the scale of work, not guarantees.",
+  "items": [
+    {
+      "city": "Świdnik",
+      "title": "Family house, solar panels",
+      "type": "PV",
+      "power": "6.4 kWp",
+      "annualSavings": "4,200 PLN",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-swidnik.webp",
+        "alt": "Family house in Świdnik with solar panels on the roof",
+        "placeholder": "Photo slot, 4:3. House with panels in Świdnik."
+      }
+    },
+    {
+      "city": "Lubartów",
+      "title": "Panels with a home battery",
+      "type": "PV + storage",
+      "power": "8.1 kWp, 10 kWh battery",
+      "annualSavings": "5,600 PLN",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-lubartow.webp",
+        "alt": "Roof with solar panels and a battery in the garage in Lubartów",
+        "placeholder": "Photo slot, 4:3. Panels and battery in Lubartów."
+      }
+    },
+    {
+      "city": "Puławy",
+      "title": "Heat pump with solar panels",
+      "type": "PV + heat pump",
+      "power": "5.2 kWp, 9 kW heat pump",
+      "annualSavings": "3,900 PLN",
+      "year": "2026",
+      "image": {
+        "src": "/images/demo/project-pulawy.webp",
+        "alt": "Heat pump unit beside a house in Puławy",
+        "placeholder": "Photo slot, 4:3. Heat pump in Puławy."
+      }
+    },
+    {
+      "city": "Nałęczów",
+      "title": "Heat pump in an older house",
+      "type": "Heat pump",
+      "power": "10 kW heat pump",
+      "annualSavings": "3,100 PLN",
+      "year": "2025",
+      "image": {
+        "src": "/images/demo/project-naleczow.webp",
+        "alt": "Heat pump and new heating pipes in a house in Nałęczów",
+        "placeholder": "Photo slot, 4:3. Heat pump in Nałęczów."
+      }
+    }
+  ]
+}

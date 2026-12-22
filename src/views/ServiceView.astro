@@ -1,0 +1,92 @@
+---
+// A service page starts with the house at the hour that suits the service: noon for panels, a snowy morning for the
+// heat pump, night for the battery. Then the numbers, the way of working, what is included and the questions.
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/solis/PageHeader.astro';
+import ServiceTable from '@components/solis/ServiceTable.astro';
+import Faq from '@components/solis/Faq.astro';
+import AuditForm from '@components/solis/AuditForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+const serviceViews = {
+  'service-one': { page: 'servicesServiceOnePage', scene: 'noon' },
+  'service-two': { page: 'servicesServiceTwoPage', scene: 'winter-day' },
+  'service-three': { page: 'servicesServiceThreePage', scene: 'night' },
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { servicesPage, solutions } = content;
+const view = serviceViews[Astro.props.service];
+const page = content[view.page];
+const detail = page.serviceDetail;
+const here = routePath(Astro.props.service, locale);
+const others = solutions.items.filter((item) => item.href !== here);
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHeader
+    title={page.title}
+    lead={page.lead}
+    label={page.label}
+    parent={{ label: servicesPage.label, href: routePath('services', locale) }}
+    scene={view.scene}
+    cta={page.cta}
+  />
+
+  {detail && <ServiceTable detail={detail} />}
+
+  <section class="grid bg-tertiary-container text-brand-dark lg:grid-cols-[44vw_minmax(0,1fr)]" aria-label={page.label}>
+    <div class="relative h-[100vw] max-h-[42rem] lg:h-auto lg:max-h-none">
+      <img class="absolute inset-0 h-full w-full object-cover object-[60%_60%]" src={page.heroImage?.src} alt={page.heroImage?.alt} width="1122" height="1402" loading="lazy" decoding="async" />
+    </div>
+    <ol class="sl-gutter m-0 list-none py-16 lg:py-24 lg:pl-[5vw]">
+      {page.sections.map((section) => (
+        <li class="mb-12 last:mb-0 lg:mb-16" data-page-section>
+          <h2 class="m-0 font-heading text-4xl leading-none font-bold tracking-tight text-balance lg:text-5xl">{section.heading}</h2>
+          <p class="mt-4 mb-0 max-w-[36rem] text-lg leading-relaxed text-pretty">{section.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {detail && (
+    <section class="sl-gutter bg-brand-primary py-16 text-brand-dark lg:py-24" aria-labelledby="sl-included-title">
+      <h2 id="sl-included-title" class="sl-title">{detail.included.title}</h2>
+      <ul class="m-0 mt-8 grid list-none gap-x-8 p-0 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        {detail.included.items.map((item) => (
+          <li class="border-t-2 border-brand-dark pt-4 pb-7 font-heading text-2xl leading-tight font-semibold tracking-tight text-balance lg:pb-0">{item}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {detail && <Faq items={detail.faq.items} title={detail.faq.title} showAdvisor={false} />}
+
+  <section class="bg-brand-light pt-16 pb-16 text-brand-dark lg:pt-24 lg:pb-24" aria-labelledby="sl-others-title">
+    <h2 id="sl-others-title" class="sl-title sl-gutter">{t('solis.otherServices')}</h2>
+    <ul class="m-0 mt-8 grid list-none gap-y-12 p-0 sm:grid-cols-2 lg:mt-12">
+      {others.map((item, index) => (
+        <li class="group relative">
+          <div class="h-[72vw] overflow-hidden sm:h-[clamp(18rem,30vw,30rem)]">
+            <img class="h-full w-full object-cover object-[60%_65%] transition-transform duration-[1200ms] ease-[var(--sl-ease)] group-hover:scale-[1.035] motion-reduce:transform-none" src={item.image.src} alt="" width="1122" height="1402" loading="lazy" decoding="async" />
+          </div>
+          <div class:list={['px-[var(--sl-gutter)] pt-6', index > 0 && 'sm:pl-8']}>
+            <h3 class="m-0 font-heading text-3xl leading-none font-bold tracking-tight"><a class="sl-link sl-link--group after:absolute after:inset-0" href={item.href}>{item.title}</a></h3>
+            <p class="mt-3 mb-0 max-w-[36rem] text-base leading-relaxed text-pretty">{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <AuditForm />
+</Layout>

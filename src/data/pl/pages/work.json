@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Realizacje",
+    "description": "Ostatnie projekty Solis Energia pod Lublinem: fotowoltaika, pompy ciepła i magazyny energii z przybliżonymi liczbami."
+  },
+  "label": "Realizacje",
+  "heroImage": {
+    "src": "/images/demo/project-swidnik.webp",
+    "alt": "Dom jednorodzinny w Świdniku z panelami fotowoltaicznymi na dachu"
+  },
+  "tagline": "Realizacje",
+  "title": "Realizacje pod Lublinem, z liczbami, które obiecaliśmy.",
+  "lead": "Cztery projekty z okolic Lublina. Każdy pokazuje instalację, roczną oszczędność i rok montażu.",
+  "sections": [
+    {
+      "heading": "Dom jednorodzinny w Świdniku",
+      "body": "Instalacja 6,4 kWp na dachu skierowanym na południowy wschód. Roczna oszczędność na rachunku około 4 200 zł, montaż w 2025 roku."
+    },
+    {
+      "heading": "Panele i magazyn w Lubartowie",
+      "body": "Instalacja 8,1 kWp z magazynem 10 kWh. Magazyn podnosi udział własnego zużycia wieczorem, roczna oszczędność około 5 600 zł."
+    },
+    {
+      "heading": "Pompa ciepła w Puławach",
+      "body": "Pompa ciepła 9 kW z instalacją 5,2 kWp na dachu. Roczna oszczędność około 3 900 zł, montaż w 2026 roku."
+    },
+    {
+      "heading": "Pompa ciepła w Nałęczowie",
+      "body": "Pompa ciepła 10 kW w starszym domu, z nowymi grzejnikami w dwóch pokojach. Roczna oszczędność około 3 100 zł, montaż w 2025 roku."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  }
+}

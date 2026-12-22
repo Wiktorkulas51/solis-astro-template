@@ -1,0 +1,47 @@
+{
+  "title": "Subsidies, step by step",
+  "description": "Programs and amounts change every year. The steps below show how the process usually goes. Amounts are indicative, so check the current call before you sign anything.",
+  "note": "Programs named here, such as Mój Prąd or Czyste Powietrze, are given as a guide. All amounts are approximate. We check the open call with you during the audit.",
+  "steps": [
+    {
+      "title": "Free audit and quote",
+      "description": "An advisor visits the house, checks the roof and your bills, and prepares a quote that shows the subsidy step by step.",
+      "who": "We prepare, you decide",
+      "duration": "1 to 2 weeks",
+      "weeks": [1, 2],
+      "amount": "Free of charge"
+    },
+    {
+      "title": "Choose the program",
+      "description": "Solar panels often fall under a prosumer program such as Mój Prąd. A heat pump often falls under Czyste Powietrze. We check which one fits your house and income.",
+      "who": "You, with our advisor",
+      "duration": "1 week",
+      "weeks": [1, 1],
+      "amount": "About 5,000 PLN for PV"
+    },
+    {
+      "title": "Submit the application",
+      "description": "We fill in the forms and attach the offer, the plan and the documents the office asks for. You sign, and we send the application.",
+      "who": "You sign, we prepare",
+      "duration": "2 to 6 weeks, depends on the office",
+      "weeks": [2, 6],
+      "amount": "Up to 16,000 PLN for a heat pump"
+    },
+    {
+      "title": "Installation and handover",
+      "description": "The installation takes one to three days. We test the system together with you and hand over the documents, including the photos the program needs.",
+      "who": "We install and document",
+      "duration": "1 to 3 days on site",
+      "weeks": [0.2, 0.6],
+      "amount": "Included in the quote"
+    },
+    {
+      "title": "Payment and settlement",
+      "description": "After the office accepts the documents, the grant is paid to the account you gave. Keep the confirmations and the invoice until the end of the program.",
+      "who": "The office pays, you keep the papers",
+      "duration": "1 to 3 months after the documents",
+      "weeks": [4, 13],
+      "amount": "Amount as in the decision"
+    }
+  ]
+}

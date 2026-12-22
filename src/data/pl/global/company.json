@@ -1,0 +1,23 @@
+{
+  "fullName": "Solis Energia sp. z o.o.",
+  "name": "Solis Energia",
+  "branding": {
+    "icon": "sun",
+    "font": "Manrope",
+    "tagline": "Energia dla domu, z uczciwymi liczbami.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Fotowoltaika, pompy ciepła i magazyny energii dla domów w Lublinie.",
+  "email": "hello@solis-energia.pl",
+  "phone": "+48 81 412 58 03",
+  "address": "ul. Słoneczna 12",
+  "zipCode": "20-001",
+  "city": "Lublin",
+  "hours": "Pon. do pt., 8:00 do 18:00. Sobota, 9:00 do 13:00.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://linkedin.com/"
+  }
+}

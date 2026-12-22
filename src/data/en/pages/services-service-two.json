@@ -1,0 +1,75 @@
+{
+  "seo": {
+    "title": "Heat pumps in Lublin",
+    "description": "Air-to-water heat pumps for houses near Lublin: sizing, installation time, subsidy amounts and payback in approximate figures."
+  },
+  "label": "Heat pumps",
+  "heroImage": {
+    "src": "/images/demo/solution-heat-pump.webp",
+    "alt": "Heat pump unit next to a family house near Lublin",
+    "note": "Installation, 9 kW"
+  },
+  "tagline": "Services, heat pumps",
+  "title": "Heating without a boiler, with the subsidy shown first.",
+  "lead": "We size the heat pump to the heat loss of your house, not to the old boiler. The quote shows the subsidy steps before you decide.",
+  "sections": [
+    {
+      "heading": "How we size the pump",
+      "body": "We check the walls, windows and attic, and the heat your house loses on the coldest day. A pump that is too large costs more and wears out faster, so we size it to the real need."
+    },
+    {
+      "heading": "Installation",
+      "body": "The indoor unit replaces the boiler, the outdoor unit goes on a wall or a stand, and the hot water tank is connected. The installation takes two to three days, and we tune the curve with you."
+    },
+    {
+      "heading": "Running costs",
+      "body": "A heat pump uses about one unit of power for every three or four units of heat. We show the running cost next to your current heating bill, so you can compare the numbers."
+    }
+  ],
+  "cta": {
+    "label": "Free energy audit",
+    "href": "/contact/"
+  },
+  "serviceDetail": {
+    "tableTitle": "Cost, time, subsidy and payback",
+    "headers": {
+      "size": "Heat output",
+      "cost": "Approximate cost",
+      "duration": "Installation",
+      "subsidy": "Subsidy",
+      "payback": "Payback"
+    },
+    "rows": [
+      { "size": "6 kW", "cost": "about 45,000 PLN", "duration": "2 days", "subsidy": "about 14,000 PLN", "payback": "about 9 years" },
+      { "size": "9 kW", "cost": "about 52,000 PLN", "duration": "2 to 3 days", "subsidy": "about 14,000 PLN", "payback": "about 9 years" },
+      { "size": "12 kW", "cost": "about 60,000 PLN", "duration": "3 days", "subsidy": "about 14,000 PLN", "payback": "about 10 years" }
+    ],
+    "included": {
+      "title": "What is included",
+      "items": [
+        "Heat loss estimate for the house",
+        "Outdoor and indoor unit, pipes and controls",
+        "Hot water tank connection and the system tuning",
+        "Subsidy paperwork and the commissioning protocol"
+      ]
+    },
+    "faq": {
+      "title": "Questions about heat pumps",
+      "items": [
+        {
+          "question": "Does a heat pump work in a house with old radiators?",
+          "answer": "Often yes, with a lower water temperature and larger radiators in some rooms. We check the radiators during the audit and say which ones need changing."
+        },
+        {
+          "question": "How loud is the outdoor unit?",
+          "answer": "At a normal distance from a neighbour's window it is about as loud as a fridge. We place the unit away from bedrooms and check the noise level in the design."
+        },
+        {
+          "question": "Does a heat pump need servicing?",
+          "answer": "Yes, once a year. The service checks the refrigerant circuit, the filters and the controls, and we include the first service in the offer."
+        }
+      ]
+    },
+    "note": "Costs, subsidy amounts and payback times are approximate."
+  }
+}

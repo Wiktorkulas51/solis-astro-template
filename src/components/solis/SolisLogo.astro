@@ -1,0 +1,38 @@
+---
+import { routePath } from '@/i18n/routes';
+import { getLocale } from '@/i18n/config';
+import { getContent } from '@data';
+
+interface Props {
+  tone?: 'petrol' | 'cream' | 'ink';
+  class?: string;
+}
+
+const { tone = 'petrol', class: className } = Astro.props;
+const locale = getLocale(Astro);
+const { company } = getContent(locale);
+
+// Ink keeps the rays readable on the sun coloured ground, where the standard yellow ones would vanish.
+const logoFile = { cream: 'logo-light.svg', petrol: 'logo.svg', ink: 'logo-ink.svg' }[tone];
+const logoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/brand/${logoFile}`;
+---
+
+<a class:list={['sl-logo', `sl-logo--${tone}`, className]} href={routePath('home', locale)} aria-label={company.name}>
+  <img class="sl-logo__image" src={logoSrc} alt="" width="147" height="48" decoding="async" />
+</a>
+
+<style>
+  .sl-logo {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    text-decoration: none;
+  }
+
+  .sl-logo__image {
+    display: block;
+    width: 9.1875rem;
+    height: auto;
+    flex: none;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+// One day in one frame: the same house photographed from the same spot, every strip taken an hour later.
+// The strips are baked into the photo, so the hero is a single light image. Hour labels share its geometry.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { imageBase } from './day-scene';
+
+const locale = getLocale(Astro);
+const { hero } = getContent(locale);
+const mobileSet = (type: string) => `${imageBase}/hero-hours-mobile-600.${type} 600w, ${imageBase}/hero-hours-mobile.${type} 880w`;
+const strips = Array.from({ length: 18 }, (_, index) => index);
+---
+
+<section class="sl-hero relative isolate overflow-clip bg-brand-primary min-[72rem]:h-[var(--h)]" aria-labelledby="sl-hero-title">
+  <div class="sl-hero__frame relative -z-10 mt-6 min-[72rem]:absolute min-[72rem]:mt-0">
+    <picture>
+      <source media="(min-width: 72rem)" type="image/avif" srcset={`${imageBase}/hero-hours.avif`} width="1536" height="1024" />
+      <source media="(min-width: 72rem)" srcset={`${imageBase}/hero-hours.webp`} width="1536" height="1024" />
+      <source type="image/avif" srcset={mobileSet('avif')} sizes="100vw" />
+      <source srcset={mobileSet('webp')} sizes="100vw" />
+      <img class="h-full w-full object-cover" src={`${imageBase}/hero-hours-mobile.webp`} alt={hero.image.alt} width="880" height="924" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="absolute inset-0 hidden grid-cols-[repeat(18,minmax(0,1fr))] min-[72rem]:grid" aria-hidden="true">
+      {strips.map((index) => <span class="sl-hero__shade bg-brand-primary" style={`--i:${index}`} />)}
+    </div>
+    <ol class="sl-hero__hours absolute inset-x-0 m-0 hidden list-none grid-cols-[repeat(18,minmax(0,1fr))] p-0 font-heading text-sm font-semibold min-[72rem]:grid" aria-hidden="true">
+      {strips.map((index) => <li class:list={['py-1.5 pl-2', index > 10 ? 'bg-brand-dark text-brand-light' : 'text-brand-dark']}>{index + 6}:00</li>)}
+    </ol>
+  </div>
+
+  <div class="sl-gutter order-first pt-24 min-[72rem]:pt-34">
+    <h1 id="sl-hero-title" class="sl-hero__title font-heading font-bold text-balance text-brand-dark">{hero.title}</h1>
+    <p class="mt-5 mb-0 max-w-[27rem] min-[72rem]:max-w-[min(27rem,31vw)] text-lg leading-relaxed text-pretty text-brand-dark min-[72rem]:mt-7">{hero.description}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 min-[72rem]:mt-9 min-[72rem]:max-w-[34vw]">
+      <a class="sl-cta" href={`${hero.primaryCta.href}#audit`}>{hero.primaryCta.label}</a>
+      <a class="sl-link text-brand-dark" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sl-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sl-hero__title {
+    margin: 0;
+    font-size: clamp(2.9rem, 13.2vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    max-width: 9.6em;
+  }
+
+  /* On phones the strips end in steps, like the bars of a daily output chart: low at dawn and dusk, high at noon. */
+  .sl-hero__frame {
+    aspect-ratio: 880 / 924;
+    clip-path: polygon(
+      0 27%, 9.09% 27%, 9.09% 20%, 18.18% 20%, 18.18% 12%, 27.27% 12%, 27.27% 5%, 36.36% 5%, 36.36% 0, 54.54% 0,
+      54.54% 4%, 63.63% 4%, 63.63% 9%, 72.72% 9%, 72.72% 15%, 81.81% 15%, 81.81% 22%, 90.9% 22%, 90.9% 28%, 100% 28%, 100% 100%, 0 100%
+    );
+  }
+
+  @media (min-width: 72rem) {
+    /* Capped by the width, so a tall window cannot push the house under the text. */
+    .sl-hero {
+      --h: clamp(40rem, 100svh, min(68rem, 66vw));
+    }
+
+    .sl-hero__title {
+      font-size: min(5.9vw, var(--h) * 0.1);
+      max-width: 8.4em;
+    }
+
+    /* Cover geometry on a real box, so the hour labels stay on their strips at any crop. */
+    .sl-hero__frame {
+      --w: max(100vw, var(--h) * 1.5);
+      width: var(--w);
+      aspect-ratio: 3 / 2;
+      left: calc((100vw - var(--w)) * 0.65);
+      bottom: calc((var(--h) - var(--w) / 1.5) * 0.45);
+      clip-path: none;
+    }
+
+    .sl-hero__hours {
+      top: calc((var(--w) / 1.5 - var(--h)) * 0.55 + 4.5rem);
+    }
+
+    /* The only motion on load: the day opens strip by strip, from morning to night. */
+    .sl-hero__shade {
+      transform: scaleY(0);
+      transform-origin: top;
+      animation: sl-open 0.9s calc(var(--i) * 45ms) var(--sl-ease) backwards;
+    }
+  }
+
+  @keyframes sl-open {
+    from {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-hero__shade {
+      animation: none;
+    }
+  }
+</style>

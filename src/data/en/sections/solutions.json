@@ -1,0 +1,51 @@
+{
+  "title": "Three ways to lower your bill",
+  "description": "Start with the panels, add a heat pump when heating is the biggest cost, and add a battery when you want more of your own power in the evening.",
+  "items": [
+    {
+      "title": "Solar panels",
+      "description": "Panels on the roof make power in daylight. Most homes use a large part of it straight away, and the rest goes to a battery or the grid.",
+      "facts": [
+        { "value": "6.4 kWp", "label": "typical home system" },
+        { "value": "about 5,900 kWh", "label": "yearly output" },
+        { "value": "25 years", "label": "panel performance warranty" }
+      ],
+      "href": "/services/photovoltaics/",
+      "image": {
+        "src": "/images/demo/solution-photovoltaics.webp",
+        "alt": "Solar panels on a pitched roof of a house in Lublin",
+        "placeholder": "Photo slot, 4:3. Panels on a roof."
+      }
+    },
+    {
+      "title": "Heat pumps",
+      "description": "A heat pump uses a small amount of electricity to move heat from the air into your house. It replaces the boiler and works well with solar panels.",
+      "facts": [
+        { "value": "3.8", "label": "seasonal efficiency, average" },
+        { "value": "6 to 12 kW", "label": "typical sizes for a family house" },
+        { "value": "about 14,000 PLN", "label": "typical subsidy" }
+      ],
+      "href": "/services/heat-pumps/",
+      "image": {
+        "src": "/images/demo/solution-heat-pump.webp",
+        "alt": "Outdoor heat pump unit next to a family house",
+        "placeholder": "Photo slot, 4:3. Heat pump next to the house."
+      }
+    },
+    {
+      "title": "Home batteries",
+      "description": "A battery stores the surplus from the day and gives it back in the evening, when most houses use the most power.",
+      "facts": [
+        { "value": "10 kWh", "label": "typical battery size" },
+        { "value": "60 to 80%", "label": "share of own use, estimate" },
+        { "value": "15 years", "label": "battery warranty" }
+      ],
+      "href": "/services/energy-storage/",
+      "image": {
+        "src": "/images/demo/solution-energy-storage.webp",
+        "alt": "Home battery mounted on a garage wall",
+        "placeholder": "Photo slot, 4:3. Battery in a garage."
+      }
+    }
+  ]
+}

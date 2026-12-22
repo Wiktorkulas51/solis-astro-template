@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "O Solis Energia",
+    "description": "Solis Energia to lokalny zespół z Lublina. Kim jesteśmy, gdzie pracujemy i jakie obietnice składamy przed każdym montażem."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "src": "/images/demo/advisor-visit.webp",
+    "alt": "Doradca Solis Energia podczas wizyty przy dachu domu",
+    "note": "Zespół z 12-letnim stażem"
+  },
+  "tagline": "O nas",
+  "title": "Mały lokalny zespół, który najpierw pokazuje liczby.",
+  "lead": "Projektujemy i montujemy fotowoltaikę, pompy ciepła i magazyny energii dla domów w Lublinie i okolicznych miejscowościach. Każdy projekt zaczyna się od uczciwego szacunku.",
+  "sections": [
+    {
+      "heading": "Kim jesteśmy",
+      "body": "Solis Energia to firma z zespołem inżynierów, elektryków i doradców. Doradca, który przyjeżdża do Twojego domu, to także osoba, do której dzwonisz po montażu, więc nikt nie przekazuje Cię od biurka do biurka."
+    },
+    {
+      "heading": "Gdzie pracujemy",
+      "body": "Działamy w Lublinie i w promieniu około 60 km od miasta. Większość naszych klientów mieszka w domach zbudowanych przed 2010 rokiem, gdzie dach, instalacja elektryczna i ogrzewanie wymagają przeglądu, zanim trafi tam nowy sprzęt."
+    },
+    {
+      "heading": "Co obiecujemy",
+      "body": "Dajemy pisemny szacunek z produkcją, rachunkami i zwrotem w liczbach. Jeśli magazyn nie zwróci się w Twoim domu, powiemy to wprost. Nie sprzedajemy sprzętu, który nie pasuje do dachu ani do rachunku."
+    }
+  ],
+  "cta": {
+    "label": "Bezpłatny audyt energetyczny",
+    "href": "/contact/"
+  }
+}

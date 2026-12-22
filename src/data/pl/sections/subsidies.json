@@ -1,0 +1,47 @@
+{
+  "title": "Dotacje krok po kroku",
+  "description": "Programy i kwoty zmieniają się co roku. Poniżej pokazujemy, jak zwykle przebiega proces. Kwoty są orientacyjne, więc sprawdź aktualny nabór, zanim cokolwiek podpiszesz.",
+  "note": "Programy, takie jak Mój Prąd czy Czyste Powietrze, podajemy poglądowo. Wszystkie kwoty są orientacyjne. Aktualny nabór sprawdzamy z Tobą podczas audytu.",
+  "steps": [
+    {
+      "title": "Bezpłatny audyt i wycena",
+      "description": "Doradca odwiedza dom, sprawdza dach i rachunki, a potem przygotowuje wycenę, w której krok po kroku widać dotację.",
+      "who": "My przygotowujemy, Ty decydujesz",
+      "duration": "1 do 2 tygodni",
+      "weeks": [1, 2],
+      "amount": "Bez opłat"
+    },
+    {
+      "title": "Wybór programu",
+      "description": "Fotowoltaika często wpada w program dla prosumentów, na przykład Mój Prąd. Pompa ciepła często w Czyste Powietrze. Sprawdzamy, który pasuje do domu i do Twojego dochodu.",
+      "who": "Ty, z naszym doradcą",
+      "duration": "1 tydzień",
+      "weeks": [1, 1],
+      "amount": "Ok. 5 000 zł na fotowoltaikę"
+    },
+    {
+      "title": "Złożenie wniosku",
+      "description": "Wypełniamy formularze i dołączamy ofertę, plan i dokumenty, o które prosi urząd. Ty podpisujesz, a my wysyłamy wniosek.",
+      "who": "Ty podpisujesz, my przygotowujemy",
+      "duration": "2 do 6 tygodni, zależy od urzędu",
+      "weeks": [2, 6],
+      "amount": "Do 16 000 zł na pompę ciepła"
+    },
+    {
+      "title": "Montaż i odbiór",
+      "description": "Montaż zajmuje od jednego do trzech dni. Razem z Tobą testujemy instalację i przekazujemy dokumenty, w tym zdjęcia, których wymaga program.",
+      "who": "My montujemy i dokumentujemy",
+      "duration": "1 do 3 dni na miejscu",
+      "weeks": [0.2, 0.6],
+      "amount": "Wliczone w wycenę"
+    },
+    {
+      "title": "Wypłata i rozliczenie",
+      "description": "Po akceptacji dokumentów przez urząd dotacja trafia na wskazane konto. Zachowaj potwierdzenia i fakturę do końca programu.",
+      "who": "Urząd wypłaca, Ty zachowujesz dokumenty",
+      "duration": "1 do 3 miesięcy od dokumentów",
+      "weeks": [4, 13],
+      "amount": "Kwota z decyzji"
+    }
+  ]
+}

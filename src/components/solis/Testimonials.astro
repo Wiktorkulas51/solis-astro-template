@@ -1,0 +1,39 @@
+---
+// The rating is set as large as the sun: the biggest figure on the page, on the yellow ground. One quote leads,
+// the other two follow in smaller type.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { testimonials } = getContent(locale);
+---
+
+<section class="sl-gutter grid gap-x-16 gap-y-10 bg-brand-primary pt-16 pb-20 text-brand-dark lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-24 lg:pb-28" aria-labelledby="sl-op-title">
+  <div class="flex flex-col justify-between gap-y-6">
+    <h2 id="sl-op-title" class="sl-title">{testimonials.title}</h2>
+    <p class="m-0">
+      <span class="sl-op__score block font-heading font-bold">{testimonials.rating.score}</span>
+      <span class="mt-4 block text-lg">{testimonials.rating.label}</span>
+    </p>
+  </div>
+  <ul class="m-0 grid list-none content-end gap-x-10 gap-y-10 p-0 sm:grid-cols-2">
+    {testimonials.items.map((item, index) => (
+      <li class:list={[index === 0 && 'sm:col-span-2']}>
+        <blockquote class="m-0">
+          <p class:list={['m-0 text-pretty', index === 0 ? 'font-heading text-3xl leading-[1.12] font-semibold tracking-tight lg:text-[2.75rem]' : 'text-lg leading-relaxed']}>{item.quote}</p>
+        </blockquote>
+        <p class="mt-4 mb-0 text-base"><strong class="font-semibold">{item.author}</strong>, {item.role}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .sl-op__score {
+    margin-left: -0.05em;
+    font-size: clamp(11rem, 33vw, 34rem);
+    line-height: 0.72;
+    padding-bottom: 0.18em;
+    letter-spacing: -0.075em;
+  }
+</style>

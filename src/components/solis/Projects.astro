@@ -1,0 +1,117 @@
+---
+// Finished installations in one row, edge to edge. A photo is as wide as the yearly saving behind it, and the
+// amount below scales with the photo. On the work page the same rule sets the size of full rows.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  /** The work page: one row per project, with a description. */
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { projects, workPage } = getContent(locale);
+const amount = (value: string) => Number(value.replace(/\D/g, '')) || 1;
+const largest = Math.max(...projects.items.map((item) => amount(item.annualSavings)));
+const items = projects.items.map((item, index) => ({
+  ...item,
+  saving: amount(item.annualSavings),
+  body: workPage.sections[index]?.body,
+}));
+const focus = ['object-[62%_50%]', 'object-[78%_50%]', 'object-[80%_50%]', 'object-[76%_50%]'];
+---
+
+{detailed ? (
+  <section class="bg-tertiary-container pb-16 text-brand-dark lg:pb-24" aria-label={projects.title}>
+    <ol class="m-0 list-none p-0">
+      {items.map((item) => (
+        <li class="sl-work" style={`--w:${(item.saving / largest).toFixed(3)}`}>
+          <img class="aspect-4/3 w-full object-cover" src={item.image.src} alt={item.image.alt} width="1448" height="1086" loading="lazy" decoding="async" />
+          <div class="px-[var(--sl-gutter)] pt-7 pb-14 lg:pt-0 lg:pb-10 lg:pl-[3vw]">
+            <h2 class="m-0 font-heading text-2xl leading-none font-bold tracking-tight lg:text-3xl">{item.city}</h2>
+            <p class="sl-work__sum mt-3 mb-0 font-heading font-bold whitespace-nowrap">{item.annualSavings}</p>
+            <p class="m-0 text-lg">{t('solis.perYear')}</p>
+            <p class="mt-5 mb-0 max-w-[32rem] text-base leading-relaxed text-pretty">{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+) : (
+  <section class="bg-tertiary-container pb-20 text-brand-dark lg:pb-28" aria-labelledby="sl-proj-title">
+    <div class="sl-gutter grid gap-x-16 gap-y-5 pt-20 pb-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:pt-28 lg:pb-14">
+      <h2 id="sl-proj-title" class="sl-title">{projects.title}</h2>
+      <div>
+        <p class="m-0 max-w-[36rem] text-lg leading-relaxed text-pretty">{projects.description}</p>
+        <p class="mt-4 mb-0 text-lg"><a class="sl-link" href={routePath('work', locale)}>{t('solis.allProjects')}</a></p>
+      </div>
+    </div>
+    <ul class="sl-proj m-0 grid list-none gap-y-12 p-0" style={`--cols:${items.map((item) => `${item.saving}fr`).join(' ')}`}>
+      {items.map((item, index) => (
+        <li class="sl-proj__item min-w-0">
+          <img
+            class:list={['aspect-4/3 w-full object-cover lg:aspect-auto lg:h-[clamp(26rem,44vw,46rem)]', focus[index]]}
+            src={item.image.src}
+            alt={item.image.alt}
+            width="1448"
+            height="1086"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="px-[var(--sl-gutter)] lg:pr-4 lg:pl-[var(--pl)]">
+            <p class="sl-proj__sum mt-5 mb-0 font-heading font-bold whitespace-nowrap">{item.annualSavings}</p>
+            <p class="m-0 text-base">{t('solis.perYear')}</p>
+            <h3 class="mt-6 mb-0 font-heading text-2xl leading-tight font-bold tracking-tight">{item.city}, {item.year}</h3>
+            <p class="mt-1 mb-0 text-base leading-snug text-pretty">{item.power}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .sl-proj__item {
+    container-type: inline-size;
+  }
+
+  .sl-proj__sum {
+    font-size: clamp(3rem, 17cqw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .sl-work__sum {
+    font-size: clamp(3.5rem, 6.2vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  @media (min-width: 64rem) {
+    .sl-proj {
+      grid-template-columns: var(--cols);
+    }
+
+    .sl-proj__item {
+      --pl: 1.25rem;
+    }
+
+    .sl-proj__item:first-child {
+      --pl: var(--sl-gutter);
+    }
+
+    .sl-proj__sum {
+      font-size: 16.5cqw;
+    }
+
+    .sl-work {
+      display: grid;
+      grid-template-columns: calc(var(--w) * 64vw) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Bezpłatny audyt energetyczny",
+    "description": "Umów bezpłatny audyt energetyczny z Solis Energia w Lublinie. Podaj średni rachunek i to, czym ogrzewasz dom. Odpowiadamy w ciągu jednego dnia roboczego."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Doradca Solis Energia przy domu pod Lublinem"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z doradcą",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Umów bezpłatny audyt energetyczny.",
+  "lead": "Podaj średni rachunek i to, czym ogrzewasz dom. Doradca odpowiada w ciągu jednego dnia roboczego i umawia wizytę.",
+  "sections": [
+    {
+      "heading": "Co warto podać",
+      "body": "Średni miesięczny rachunek za prąd, sposób ogrzewania domu, kierunek dachu i miejscowość. Zdjęcie dachu pomaga, ale nie jest wymagane."
+    },
+    {
+      "heading": "Co dzieje się dalej",
+      "body": "Doradca dzwoni w ciągu jednego dnia roboczego, umawia wizytę i w ciągu trzech dni po audycie przesyła pisemną wycenę."
+    }
+  ]
+}
